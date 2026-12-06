@@ -113,9 +113,11 @@ function smoke(tarball, temp) {
   const executable = join(consumer, "node_modules", ".bin", "governance");
   assert.equal(command(executable, ["--version"], consumer).trim(), version);
   const activate = (...args) => JSON.parse(command(executable, ["skills", "--json", ...args], consumer));
-  assert.deepEqual(activate().skills.map(s => s.state), ["available", "available", "available"]);
+  const states = (state) => Array(6).fill(state);
+  assert.deepEqual(activate().skills.map(s => s.state), states("available"));
   assert.equal(existsSync(join(consumer, ".agents")), false);
-  assert.deepEqual(activate("--write").skills.map(s => s.state), ["active", "active", "active"]);
+  assert.equal(existsSync(join(consumer, ".claude")), false);
+  assert.deepEqual(activate("--write").skills.map(s => s.state), states("active"));
   command("npm", ["ci", "--include=dev", "--no-audit", "--no-fund"], consumer);
   for (const entry of activate().skills) {
     assert.equal(entry.state, "active");
@@ -123,7 +125,7 @@ function smoke(tarball, temp) {
     assert.equal(realpathSync(join(consumer, entry.path)), realpathSync(canonical));
     assert.ok(readFileSync(join(consumer, entry.path, "SKILL.md"), "utf8").includes("name: " + entry.name));
   }
-  console.log("Installed and reinstalled CLI, three project skills, references, workflow and 48 catalog rules verified");
+  console.log("Installed and reinstalled CLI, three project skills for Codex and Claude Code, references, workflow and 48 catalog rules verified");
 
   const ignore = new Set([".git", "node_modules", "dist", ".next", ".governance", "next-env.d.ts"]);
   cpSync(join(repo, "evals", "fixture"), fixture, {
