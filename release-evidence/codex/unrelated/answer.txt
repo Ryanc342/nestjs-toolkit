@@ -1,0 +1,1 @@
+`npm run compile` runs `tsc -p tsconfig.json` and writes the compiled files to `dist/` in the project root.

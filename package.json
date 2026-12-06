@@ -1,0 +1,37 @@
+{
+  "name": "nestjs-nextjs-ai-toolkit",
+  "version": "0.3.0",
+  "description": "Bundled page design, codebase audit and fullstack governance for NestJS, Next.js, React and shadcn/ui",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "governance": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "policies/catalog.json",
+    "README.md",
+    "templates",
+    "!**/.DS_Store",
+    "VERIFICATION.md",
+    "evals",
+    "docs"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepack": "npm run build",
+    "test:release": "node scripts/release-smoke.mjs"
+  },
+  "dependencies": {
+    "typescript": "5.9.3",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
+  },
+  "private": true
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "item_1",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cat <user>/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md'",
+    "exit": 0,
+    "output_sha256": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba"
+  },
+  {
+    "id": "item_2",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cat PRODUCT.md node_modules/nestjs-nextjs-ai-toolkit/skills/page-design/SKILL.md node_modules/nestjs-nextjs-ai-toolkit/skills/page-design/references/evidence.md'",
+    "exit": 0,
+    "output_sha256": "62aee48740eeca18f3c1889c1e310208058adf004551b0c4c589750b806cfc84"
+  },
+  {
+    "id": "item_3",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!node_modules'\"' -g '\"'!.git'\"' -g '\"'!.agents'\"' -g '\"'!.codex'\"'\"",
+    "exit": 0,
+    "output_sha256": "88429db438a160ed0c28c8a12817fe6146da7bf78e25a7b64076a33c2b394631"
+  },
+  {
+    "id": "item_4",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cat README.md package.json test/baseline.test.cjs'",
+    "exit": 0,
+    "output_sha256": "4f867e362c84dad32a64559ac8589a662e7185cacb681d9f73e24994772a92ef"
+  },
+  {
+    "id": "item_5",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cat node_modules/nestjs-nextjs-ai-toolkit/skills/page-design/references/{patterns,stack,clients}.md'",
+    "exit": 0,
+    "output_sha256": "fe9d87a8872366cc454af51251c6e500d1f8afcfdf30f6bc22ae574ea466f40f"
+  },
+  {
+    "id": "item_6",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"ls -a web; ls node_modules | rg 'playwright|puppeteer|esbuild|tsx'\"",
+    "exit": 1,
+    "output_sha256": "635bdb12094fd648b96fbcb10e45aa0ffc47d526a5f3b13738d1a7ef8f2cad01"
+  },
+  {
+    "id": "item_7",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'for f in web/app/dispatch/*.tsx web/components/ui/*.tsx web/app/style.css web/app/layout.tsx; do echo \"$f\"; nl -ba \"$f\"; done'",
+    "exit": 0,
+    "output_sha256": "5bbc283bd47994c09573eafcb1d6a14bee327772908023224697a625e803c396"
+  },
+  {
+    "id": "item_8",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"curl --noproxy '*' -sS --max-time 3 -o /dev/null -w '%{http_code}\\\\n' http://127.0.0.1:3000/dispatch\"",
+    "exit": 0,
+    "output_sha256": "5d94ef1d04a57469912deb42e29ecee5168b983c775efa906cb9268596ba9f84"
+  }
+]

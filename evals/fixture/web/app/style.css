@@ -1,0 +1,2 @@
+body { font: 1rem/1.5 system-ui, sans-serif; padding: 2rem; color: #17312a; }
+[data-slot="badge"] { border: 1px solid currentColor; border-radius: 1rem; padding: .15rem .55rem; }

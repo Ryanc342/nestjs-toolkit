@@ -1,0 +1,987 @@
+{
+  "version": 1,
+  "levels": {
+    "D": "可定位、可复核的静态或工具证据",
+    "B": "在指定环境实测的行为证据",
+    "S": "引用项目依据的语义判断"
+  },
+  "providers": {
+    "boundaries": {
+      "kind": "builtin",
+      "findingRule": "ARC-03",
+      "description": "已配置目录之间的直接静态依赖"
+    },
+    "cycles": {
+      "kind": "builtin",
+      "findingRule": "ARC-04",
+      "description": "本地源码导入图中形成环的运行时边"
+    },
+    "openapi": {
+      "kind": "builtin",
+      "findingRule": "API-11",
+      "description": "已配置 OpenAPI 文档的声明差异"
+    },
+    "regenerate": {
+      "kind": "builtin",
+      "findingRule": "API-12",
+      "description": "用项目命令重新生成指定文件并比较字节"
+    },
+    "detect": {
+      "kind": "builtin",
+      "description": "项目画像及其文件证据"
+    },
+    "impact": {
+      "kind": "builtin",
+      "description": "Git 改动范围及可解析的本地直接和间接消费者"
+    },
+    "verification": {
+      "kind": "builtin",
+      "description": "项目检查的运行状态与工作区指纹"
+    },
+    "static": {
+      "kind": "project",
+      "description": "项目现有类型、构建、lint 或结构检查"
+    },
+    "test": {
+      "kind": "project",
+      "description": "针对实际入口和数据的项目行为测试"
+    },
+    "inspection": {
+      "kind": "review",
+      "description": "引用源码、配置、测试或 diff 位置的静态核对"
+    },
+    "judgement": {
+      "kind": "review",
+      "description": "依据项目事实解释语义、所有权或预期行为"
+    }
+  },
+  "rules": [
+    {
+      "id": "ARC-01",
+      "title": "前后端职责分离",
+      "levels": [
+        "D",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/architecture.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "impact",
+          "scope": "UI 到服务入口的可见源码依赖"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "确认最终写入与业务判定的执行方"
+        }
+      ]
+    },
+    {
+      "id": "ARC-02",
+      "title": "后端按业务模块组织",
+      "levels": [
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/architecture.md",
+      "evidence": [
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "对照相邻用例、模块注册与领域所有者"
+        }
+      ]
+    },
+    {
+      "id": "ARC-03",
+      "title": "禁止跨模块访问私有实现",
+      "levels": [
+        "D"
+      ],
+      "reference": "skills/fullstack-governance/references/architecture.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "boundaries",
+          "scope": "按已声明的 from/forbid 报告直接导入边",
+          "role": "finding"
+        },
+        {
+          "level": "D",
+          "provider": "inspection",
+          "scope": "对照 Nest exports、注入 token 与公开入口"
+        }
+      ]
+    },
+    {
+      "id": "ARC-04",
+      "title": "禁止新增循环依赖",
+      "levels": [
+        "D"
+      ],
+      "reference": "skills/fullstack-governance/references/architecture.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "cycles",
+          "scope": "报告源码运行时环边及可回到起点的路径",
+          "role": "finding"
+        },
+        {
+          "level": "D",
+          "provider": "inspection",
+          "scope": "核查模块注册和 provider 注入形成的其他环"
+        }
+      ]
+    },
+    {
+      "id": "ARC-05",
+      "title": "Controller 不承担复杂业务逻辑",
+      "levels": [
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/architecture.md",
+      "evidence": [
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "对照 HTTP 映射与非 HTTP 用例中的业务判定"
+        }
+      ]
+    },
+    {
+      "id": "ARC-06",
+      "title": "数据访问遵守模块所有权",
+      "levels": [
+        "D",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/architecture.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "inspection",
+          "scope": "定位实际查询或写入及其调用方"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "从项目定义核实数据所有权与例外"
+        }
+      ]
+    },
+    {
+      "id": "ARC-07",
+      "title": "公共模块不包含特定业务逻辑",
+      "levels": [
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/architecture.md",
+      "evidence": [
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "对照共享代码的领域条件和真实调用场景"
+        }
+      ]
+    },
+    {
+      "id": "ARC-08",
+      "title": "Server/Client Component 边界正确",
+      "levels": [
+        "D",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/architecture.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "static",
+          "scope": "运行项目已配置的 Next 构建或边界检查"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "核实路由模式、最近的 client 入口及 props 语义"
+        }
+      ]
+    },
+    {
+      "id": "ARC-09",
+      "title": "禁止客户端依赖服务端私有代码",
+      "levels": [
+        "D"
+      ],
+      "reference": "skills/fullstack-governance/references/architecture.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "boundaries",
+          "scope": "已配置的客户端到私有目录的直接边"
+        },
+        {
+          "level": "D",
+          "provider": "inspection",
+          "scope": "跟踪间接再导出及 server-only 标记"
+        }
+      ]
+    },
+    {
+      "id": "ARC-10",
+      "title": "禁止重复引入相同职责的基础设施",
+      "levels": [
+        "D",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/architecture.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "detect",
+          "scope": "定位项目中的基础设施依赖声明"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "核实实例创建、DI 绑定与生命周期"
+        }
+      ]
+    },
+    {
+      "id": "ARC-11",
+      "title": "禁止不必要的抽象和设计模式",
+      "levels": [
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/architecture.md",
+      "evidence": [
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "用当前调用者和隔离需求解释新增层级"
+        }
+      ]
+    },
+    {
+      "id": "ARC-12",
+      "title": "遵守现有项目架构与技术选型",
+      "levels": [
+        "D",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/architecture.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "detect",
+          "scope": "定位项目框架、路由与工具的依据"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "核实与既有实现的差异是否已获批准"
+        }
+      ]
+    },
+    {
+      "id": "BUS-01",
+      "title": "每项核心业务规则必须有明确的权威来源",
+      "levels": [
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/business-logic.md",
+      "evidence": [
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "连接已确认的业务定义与最终执行者"
+        }
+      ]
+    },
+    {
+      "id": "BUS-02",
+      "title": "禁止在多个模块中独立维护相同业务规则",
+      "levels": [
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/business-logic.md",
+      "evidence": [
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "对照实际入口在同一边界值上的决定"
+        }
+      ]
+    },
+    {
+      "id": "BUS-03",
+      "title": "禁止通过前端验证代替后端验证",
+      "levels": [
+        "D",
+        "B"
+      ],
+      "reference": "skills/fullstack-governance/references/business-logic.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "inspection",
+          "scope": "定位入口的后端验证绑定"
+        },
+        {
+          "level": "B",
+          "provider": "test",
+          "scope": "越过表单提交有效和无效输入并观察写入"
+        }
+      ]
+    },
+    {
+      "id": "BUS-04",
+      "title": "禁止通过隐藏 UI 元素实现最终权限控制",
+      "levels": [
+        "B"
+      ],
+      "reference": "skills/fullstack-governance/references/business-logic.md",
+      "evidence": [
+        {
+          "level": "B",
+          "provider": "test",
+          "scope": "以不同权限身份操作同一资源并检查状态"
+        }
+      ]
+    },
+    {
+      "id": "BUS-05",
+      "title": "所有业务入口必须遵守相同的业务约束",
+      "levels": [
+        "B",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/business-logic.md",
+      "evidence": [
+        {
+          "level": "B",
+          "provider": "test",
+          "scope": "比较各已启用入口的结果和副作用"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "核对共同执行点与仍未覆盖的入口"
+        }
+      ]
+    },
+    {
+      "id": "BUS-06",
+      "title": "复杂状态转换必须明确合法与非法状态",
+      "levels": [
+        "B",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/business-logic.md",
+      "evidence": [
+        {
+          "level": "B",
+          "provider": "test",
+          "scope": "验证成功、拒绝和重复操作后的状态"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "将每个期望转换连到业务定义"
+        }
+      ]
+    },
+    {
+      "id": "BUS-07",
+      "title": "涉及多项关联写入的操作必须考虑原子性",
+      "levels": [
+        "B",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/business-logic.md",
+      "evidence": [
+        {
+          "level": "B",
+          "provider": "test",
+          "scope": "后续写入失败时读取持久化结果"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "核实事务或补偿覆盖的写集合"
+        }
+      ]
+    },
+    {
+      "id": "BUS-08",
+      "title": "涉及库存、余额、付款等操作必须考虑并发",
+      "levels": [
+        "B",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/business-logic.md",
+      "evidence": [
+        {
+          "level": "B",
+          "provider": "test",
+          "scope": "独立调用并发竞争后读取最终总量"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "对照业务不变量与存储的并发保证"
+        }
+      ]
+    },
+    {
+      "id": "BUS-09",
+      "title": "涉及重试的操作必须评估幂等性",
+      "levels": [
+        "B",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/business-logic.md",
+      "evidence": [
+        {
+          "level": "B",
+          "provider": "test",
+          "scope": "重放请求并统计记录及外部副作用"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "确认幂等键和不同载荷的契约"
+        }
+      ]
+    },
+    {
+      "id": "BUS-10",
+      "title": "修改业务规则时必须检查所有消费者",
+      "levels": [
+        "D",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/business-logic.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "impact",
+          "scope": "列出可解析的本地导入消费者"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "补查事件、派生读模型及仓库外依赖"
+        }
+      ]
+    },
+    {
+      "id": "BUS-11",
+      "title": "不得凭空创造或修改用户未定义的业务规则",
+      "levels": [
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/business-logic.md",
+      "evidence": [
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "把行为改动追溯到已批准的需求或决策"
+        }
+      ]
+    },
+    {
+      "id": "BUS-12",
+      "title": "关键业务规则必须具备正向及反向测试",
+      "levels": [
+        "D",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/business-logic.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "inspection",
+          "scope": "核对正反测试的断言及对应运行记录"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "确认旧实现会触发的回归与关键副作用"
+        }
+      ]
+    },
+    {
+      "id": "API-01",
+      "title": "每个 API 必须具有明确的契约来源",
+      "levels": [
+        "D",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/api-contract.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "detect",
+          "scope": "定位契约文件或生成工具的声明"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "核实真实生产者、消费者及权威定义"
+        }
+      ]
+    },
+    {
+      "id": "API-02",
+      "title": "禁止独立维护重复的请求和响应类型",
+      "levels": [
+        "D",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/api-contract.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "inspection",
+          "scope": "从客户端 DTO 和映射追到公开定义"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "确认独立模型是否具有不同业务语义"
+        }
+      ]
+    },
+    {
+      "id": "API-03",
+      "title": "禁止前端直接依赖后端 ORM Entity",
+      "levels": [
+        "D"
+      ],
+      "reference": "skills/fullstack-governance/references/api-contract.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "boundaries",
+          "scope": "已配置的前端到 ORM 私有路径直接依赖"
+        },
+        {
+          "level": "D",
+          "provider": "inspection",
+          "scope": "核对间接导出和实际序列化字段"
+        }
+      ]
+    },
+    {
+      "id": "API-04",
+      "title": "禁止通过 `any` 绕过契约错误",
+      "levels": [
+        "D"
+      ],
+      "reference": "skills/fullstack-governance/references/api-contract.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "static",
+          "scope": "运行项目配置的类型或 lint 检查"
+        },
+        {
+          "level": "D",
+          "provider": "inspection",
+          "scope": "定位宽泛断言、抑制及外部值的收窄"
+        }
+      ]
+    },
+    {
+      "id": "API-05",
+      "title": "必须验证不可信的外部输入",
+      "levels": [
+        "D",
+        "B"
+      ],
+      "reference": "skills/fullstack-governance/references/api-contract.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "inspection",
+          "scope": "核对验证器与真实入口绑定"
+        },
+        {
+          "level": "B",
+          "provider": "test",
+          "scope": "触发无效外部载荷并核对拒绝与副作用"
+        }
+      ]
+    },
+    {
+      "id": "API-06",
+      "title": "API 响应必须符合声明的契约",
+      "levels": [
+        "B"
+      ],
+      "reference": "skills/fullstack-governance/references/api-contract.md",
+      "evidence": [
+        {
+          "level": "B",
+          "provider": "test",
+          "scope": "比较实际线上序列化结构和公开契约"
+        }
+      ]
+    },
+    {
+      "id": "API-07",
+      "title": "统一错误响应规范",
+      "levels": [
+        "B",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/api-contract.md",
+      "evidence": [
+        {
+          "level": "B",
+          "provider": "test",
+          "scope": "触发代表性错误并核对状态与载荷"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "对照相邻错误约定及消费者读取方式"
+        }
+      ]
+    },
+    {
+      "id": "API-08",
+      "title": "统一分页与过滤规范",
+      "levels": [
+        "B",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/api-contract.md",
+      "evidence": [
+        {
+          "level": "B",
+          "provider": "test",
+          "scope": "检查相邻页面、筛选结果及边界记录"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "核实排序、分页和过滤的产品语义"
+        }
+      ]
+    },
+    {
+      "id": "API-09",
+      "title": "明确 Optional 与 Nullable 的区别",
+      "levels": [
+        "D",
+        "B"
+      ],
+      "reference": "skills/fullstack-governance/references/api-contract.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "openapi",
+          "scope": "比较声明中的必填、类型及可空性"
+        },
+        {
+          "level": "B",
+          "provider": "test",
+          "scope": "分别传入缺省、null 和具体值并核查结果"
+        }
+      ]
+    },
+    {
+      "id": "API-10",
+      "title": "明确日期、时间、金额的传输格式",
+      "levels": [
+        "B",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/api-contract.md",
+      "evidence": [
+        {
+          "level": "B",
+          "provider": "test",
+          "scope": "用边界数据核对实际传输与解析值"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "确认时区、金额单位、币种和精度"
+        }
+      ]
+    },
+    {
+      "id": "API-11",
+      "title": "API 修改必须检查 Breaking Changes",
+      "levels": [
+        "D"
+      ],
+      "reference": "skills/fullstack-governance/references/api-contract.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "openapi",
+          "scope": "比较受支持的 OpenAPI 公共声明及输入输出方向",
+          "role": "finding"
+        },
+        {
+          "level": "D",
+          "provider": "inspection",
+          "scope": "核对旧消费者样本、其他协议及语义差异"
+        }
+      ]
+    },
+    {
+      "id": "API-12",
+      "title": "禁止手动修改自动生成的契约文件",
+      "levels": [
+        "D"
+      ],
+      "reference": "skills/fullstack-governance/references/api-contract.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "regenerate",
+          "scope": "用声明输入运行项目生成器并对照输出字节",
+          "role": "finding"
+        },
+        {
+          "level": "D",
+          "provider": "inspection",
+          "scope": "确认输入属于权威来源及生成范围"
+        }
+      ]
+    },
+    {
+      "id": "INT-01",
+      "title": "修改前检查已有实现与可复用功能",
+      "levels": [
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/feature-integration.md",
+      "evidence": [
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "说明已搜索的相邻实现与复用理由"
+        }
+      ]
+    },
+    {
+      "id": "INT-02",
+      "title": "识别直接和间接依赖",
+      "levels": [
+        "D",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/feature-integration.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "impact",
+          "scope": "沿静态导入列出直接及间接消费者"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "补查配置、运行时注册和消息名"
+        }
+      ]
+    },
+    {
+      "id": "INT-03",
+      "title": "检查跨模块业务影响",
+      "levels": [
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/feature-integration.md",
+      "evidence": [
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "核对跨域状态、副作用与接收方"
+        }
+      ]
+    },
+    {
+      "id": "INT-04",
+      "title": "检查 API 消费者",
+      "levels": [
+        "D",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/feature-integration.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "impact",
+          "scope": "列出本地可解析的公开类型消费者"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "核实实际路由客户端和外部消费者"
+        }
+      ]
+    },
+    {
+      "id": "INT-05",
+      "title": "检查数据库兼容性",
+      "levels": [
+        "B",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/feature-integration.md",
+      "evidence": [
+        {
+          "level": "B",
+          "provider": "test",
+          "scope": "用代表性旧记录执行迁移及读写"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "核实滚动升级顺序与兼容窗口"
+        }
+      ]
+    },
+    {
+      "id": "INT-06",
+      "title": "检查事件与异步任务",
+      "levels": [
+        "B",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/feature-integration.md",
+      "evidence": [
+        {
+          "level": "B",
+          "provider": "test",
+          "scope": "重放事件并核对处理结果与副作用"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "确认消息绑定、投递方式及重试语义"
+        }
+      ]
+    },
+    {
+      "id": "INT-07",
+      "title": "检查缓存和状态同步",
+      "levels": [
+        "B"
+      ],
+      "reference": "skills/fullstack-governance/references/feature-integration.md",
+      "evidence": [
+        {
+          "level": "B",
+          "provider": "test",
+          "scope": "在同一会话复读写入结果并检查失效或回滚"
+        }
+      ]
+    },
+    {
+      "id": "INT-08",
+      "title": "检查权限及数据隔离",
+      "levels": [
+        "B",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/feature-integration.md",
+      "evidence": [
+        {
+          "level": "B",
+          "provider": "test",
+          "scope": "切换身份或租户验证拒绝与数据结果"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "核实资源、事件和缓存的隔离边界"
+        }
+      ]
+    },
+    {
+      "id": "INT-09",
+      "title": "确定必要的回归测试",
+      "levels": [
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/feature-integration.md",
+      "evidence": [
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "把受影响路径连到已运行测试与断言"
+        }
+      ]
+    },
+    {
+      "id": "INT-10",
+      "title": "禁止未经授权修改无关功能",
+      "levels": [
+        "D",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/feature-integration.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "impact",
+          "scope": "取得与基线相比的改动文件集合"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "将各项改动对应到用户授权的任务"
+        }
+      ]
+    },
+    {
+      "id": "INT-11",
+      "title": "修改后检查实际 Diff 是否超出预期",
+      "levels": [
+        "D",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/feature-integration.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "impact",
+          "scope": "列出 Git 基线及已暂存、未暂存和新增文件"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "逐项对照实际 diff 与预期范围"
+        }
+      ]
+    },
+    {
+      "id": "INT-12",
+      "title": "不得将未检查的影响范围标记为安全",
+      "levels": [
+        "D",
+        "S"
+      ],
+      "reference": "skills/fullstack-governance/references/feature-integration.md",
+      "evidence": [
+        {
+          "level": "D",
+          "provider": "verification",
+          "scope": "核查已执行命令、结果与工作区指纹"
+        },
+        {
+          "level": "S",
+          "provider": "judgement",
+          "scope": "界定当前证据支持的结论及未知项"
+        }
+      ]
+    }
+  ]
+}

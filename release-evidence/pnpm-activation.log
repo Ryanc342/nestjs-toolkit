@@ -1,0 +1,53 @@
+12.15.0
+Progress: resolved 0, reused 1, downloaded 0, added 0
+Packages are cloned from the content-addressable store to the virtual store.
+  Content-addressable store is at: <workspace>/work/pnpm-eval-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Packages: +3
++++
+Progress: resolved 3, reused 2, downloaded 1, added 3, done
+Agent skills awaiting approval: nestjs-nextjs-ai-toolkit@file:vendor/candidate.tgz.
+Run "pnpm approve" to review them.
+
+devDependencies:
++ nestjs-nextjs-ai-toolkit 0.3.0
+
+Done in 242ms using pnpm v12.15.0
+PASS  Bundled skills active in this project
+  active  .agents/skills/fullstack-governance
+  active  .agents/skills/page-design
+  active  .agents/skills/codebase-audit
+../../node_modules/nestjs-nextjs-ai-toolkit/skills/page-design
+[WARN] Replaced "nestjs-nextjs-ai-toolkit" ("file:vendor/candidate.tgz") with "./vendor/release.tgz" from a different source.
+✓ Lockfile passes supply-chain policies (verified 621ms ago)
+Packages: +1 -1
++-
+Progress: resolved 1, reused 2, downloaded 1, added 1, done
+Agent skills awaiting approval: nestjs-nextjs-ai-toolkit@file:vendor/release.tgz.
+Run "pnpm approve" to review them.
+
+devDependencies:
+- nestjs-nextjs-ai-toolkit file:vendor/candidate.tgz
++ nestjs-nextjs-ai-toolkit 0.3.0
+
+Done in 92ms using pnpm v12.15.0
+✓ Lockfile passes supply-chain policies (verified 73ms ago)
+Lockfile is up to date, resolution step is skipped
+Packages are cloned from the content-addressable store to the virtual store.
+  Content-addressable store is at: <workspace>/work/pnpm-eval-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Packages: +3
++++
+Progress: resolved 3, reused 3, downloaded 0, added 3, done
+Agent skills awaiting approval: nestjs-nextjs-ai-toolkit@file:vendor/release.tgz.
+Run "pnpm approve" to review them.
+
+devDependencies:
++ nestjs-nextjs-ai-toolkit 0.3.0
+
+Done in 71ms using pnpm v12.15.0
+PASS  Bundled project skills preview
+  active  .agents/skills/fullstack-governance
+  active  .agents/skills/page-design
+  active  .agents/skills/codebase-audit
+Replaced package and restored lockfile install. Linked skill contents match the final release.

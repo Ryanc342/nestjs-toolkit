@@ -1,0 +1,18 @@
+
+> service-desk-fixture@0.1.0 test
+> npm run compile && node --test test/*.test.cjs
+
+
+> service-desk-fixture@0.1.0 compile
+> tsc -p tsconfig.json
+
+✔ queued order can be cancelled over HTTP, with existing public fields (78.400042ms)
+✔ job skips a completed order (1.764042ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 245.47325

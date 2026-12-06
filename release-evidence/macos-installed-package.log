@@ -1,0 +1,30 @@
+
+> nestjs-nextjs-ai-toolkit@0.3.0 test:release
+> node scripts/release-smoke.mjs --tarball ../toolkit-release/nestjs-nextjs-ai-toolkit-0.3.0.tgz
+
+Installing nestjs-nextjs-ai-toolkit-0.3.0.tgz into an empty consumer
+Installed and reinstalled CLI, three project skills, references, workflow and 48 catalog rules verified
+Installing the separate fixture from its lockfile
+  detect => PASS (0)
+  init --dry-run => PASS (0)
+  init --write => PASS (0)
+  doctor => PASS (0)
+  check => PASS (0)
+  Installed CI workflow shell (simulated PR) => PASS (0)
+  impact --base HEAD => PASS (0)
+  verify --base HEAD --save => PASS (0)
+  verify --base HEAD --fresh => PASS (0)
+  verify --base HEAD --fresh => UNVERIFIED (3)
+  check => FAIL (1)
+  Installed CI workflow shell (simulated PR) => FAIL (1)
+  baseline show => PASS (0)
+  baseline create => PASS (0)
+  check => PASS (0)
+  baseline shrink => PASS (0)
+  check => FAIL (1)
+  baseline shrink => PASS (0)
+  check => FAIL (1)
+  check => PASS (0)
+  doctor => ERROR (2)
+  verify => UNVERIFIED (3)
+Release smoke passed. Removed temporary consumer, fixture and dependencies.

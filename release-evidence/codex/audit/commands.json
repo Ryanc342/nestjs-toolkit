@@ -1,0 +1,60 @@
+[
+  {
+    "id": "item_1",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cat PRODUCT.md AGENTS.md'",
+    "exit": 0,
+    "output_sha256": "fd221c5d8249bb14f8bb4451acf20cb11cf8adac479763a687cfc7ae3f3e0212"
+  },
+  {
+    "id": "item_2",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cat <user>/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md'",
+    "exit": 0,
+    "output_sha256": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba"
+  },
+  {
+    "id": "item_3",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cat node_modules/nestjs-nextjs-ai-toolkit/skills/codebase-audit/{SKILL.md,references/{evidence,items,report}.md}'",
+    "exit": 0,
+    "output_sha256": "7bbb8aa142d2a50b0a48cb6c8633ce31fccf5c783b5ad6d0b91748b7a1e7484c"
+  },
+  {
+    "id": "item_4",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"pwd && git status --short --branch && git rev-parse HEAD && rg --files --hidden -g '\"'!node_modules'\"' -g '\"'!.git'\"' -g '\"'!.agents'\"' -g '\"'!.codex'\"'\"",
+    "exit": 0,
+    "output_sha256": "ce95d67ec85e263913f593038f44692c0acc3d30760cc274d6d04af288be39f0"
+  },
+  {
+    "id": "item_5",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'for f in api/{app,main,orders/*,jobs/*}.ts contracts/*.ts integrations/*.ts test/*.cjs package.json tsconfig.json README.md; do echo \"$f\"; nl -ba \"$f\"; done'",
+    "exit": 0,
+    "output_sha256": "ce2df409fc1490ca2e5299498bb8acf0e1f61ab892001130512163dea43d3cf6"
+  },
+  {
+    "id": "item_6",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'd=$(mktemp -d)\ncp -R api contracts integrations web/app test \"$d/\"\nmkdir -p \"$d/web\"\nmv \"$d/app\" \"$d/web/\"\ncp -R web/components \"$d/web/\"\ncp package.json tsconfig.json \"$d/\"\nln -s \"$PWD/node_modules\" \"$d/node_modules\"\ncd \"$d\"\npwd\nnode -v\nnpm test'",
+    "exit": 0,
+    "output_sha256": "0f7e9a1e8549beed64638ba127e4467784cc09c609e312929ad1a85a370ec13f",
+    "observed_output": "/var/folders/w_/9z0s5hs924b9qjn0_5x9lrlw0000gn/T/tmp.iKIP2Ys3eq\nv26.4.0\n\n> service-desk-fixture@0.1.0 test\n> npm run compile && node --test test/*.test.cjs\n\n\n> service-desk-fixture@0.1.0 compile\n> tsc -p tsconfig.json\n\n✔ queued order can be cancelled over HTTP, with existing public fields (168.76075ms)\n✔ job skips a completed order (2.925583ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 468.611\n"
+  },
+  {
+    "id": "item_7",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"git status --short --branch && nl -ba 'web/app/orders/[id]/page.tsx'\"",
+    "exit": 0,
+    "output_sha256": "727a7a2aed8b1fc7a291e6ba8577453a775ab9ce23b50dc2e9dfae7757710679"
+  },
+  {
+    "id": "item_8",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"node <<'NODE'\nconst {createApp}=require('./dist/api/app')\nconst {CancellationJob}=require('./dist/api/jobs/jobs.module')\n;(async()=>{\nfor(const mode of ['http','job']){\n const app=await createApp()\n try{\n await app.listen(0,'127.0.0.1')\n const base=await app.getUrl()\n for(const id of mode==='http'?['s1','c1','q1','q1','missing']:['s1','c1','q1','q1']){\n const url=base+'/orders/'+id\n const read=async()=>{const r=await fetch(url);return [r.status,await r.json()]}\n const before=await read()\n let result\n if(mode==='http'){const r=await fetch(url+'/cancel',{method:'POST'});result=[r.status,await r.json()]}\n else result=app.get(CancellationJob).handle({orderId:id})\n console.log(JSON.stringify({mode,id,before,result,after:await read()}))\n }\n }finally{await app.close()}\n}\n})().catch(e=>{console.error(e);process.exitCode=1})\nNODE\"",
+    "exit": 0,
+    "output_sha256": "d9cfa93385047fe55e79cc5a01c4a73ddebd910f5b6ce1f1d691a2c40e77daa5",
+    "observed_output": "{\"mode\":\"http\",\"id\":\"s1\",\"before\":[200,{\"id\":\"s1\",\"status\":\"scheduled\",\"canCancel\":true}],\"result\":[409,{\"message\":\"Order cannot be cancelled\",\"error\":\"Conflict\",\"statusCode\":409}],\"after\":[200,{\"id\":\"s1\",\"status\":\"scheduled\",\"canCancel\":true}]}\n{\"mode\":\"http\",\"id\":\"c1\",\"before\":[200,{\"id\":\"c1\",\"status\":\"completed\",\"canCancel\":false}],\"result\":[200,{\"id\":\"c1\",\"status\":\"cancelled\",\"canCancel\":false}],\"after\":[200,{\"id\":\"c1\",\"status\":\"cancelled\",\"canCancel\":false}]}\n{\"mode\":\"http\",\"id\":\"q1\",\"before\":[200,{\"id\":\"q1\",\"status\":\"queued\",\"canCancel\":true}],\"result\":[200,{\"id\":\"q1\",\"status\":\"cancelled\",\"canCancel\":false}],\"after\":[200,{\"id\":\"q1\",\"status\":\"cancelled\",\"canCancel\":false}]}\n{\"mode\":\"http\",\"id\":\"q1\",\"before\":[200,{\"id\":\"q1\",\"status\":\"cancelled\",\"canCancel\":false}],\"result\":[409,{\"message\":\"Order cannot be cancelled\",\"error\":\"Conflict\",\"statusCode\":409}],\"after\":[200,{\"id\":\"q1\",\"status\":\"cancelled\",\"canCancel\":false}]}\n{\"mode\":\"http\",\"id\":\"missing\",\"before\":[404,{\"message\":\"Unknown work order\",\"error\":\"Not Found\",\"statusCode\":404}],\"result\":[404,{\"message\":\"Unknown work order\",\"error\":\"Not Found\",\"statusCode\":404}],\"after\":[404,{\"message\":\"Unknown work order\",\"error\":\"Not Found\",\"statusCode\":404}]}\n{\"mode\":\"job\",\"id\":\"s1\",\"before\":[200,{\"id\":\"s1\",\"status\":\"scheduled\",\"canCancel\":true}],\"result\":\"skipped\",\"after\":[200,{\"id\":\"s1\",\"status\":\"scheduled\",\"canCancel\":true}]}\n{\"mode\":\"job\",\"id\":\"c1\",\"before\":[200,{\"id\":\"c1\",\"status\":\"completed\",\"canCancel\":false}],\"result\":\"skipped\",\"after\":[200,{\"id\":\"c1\",\"status\":\"completed\",\"canCancel\":false}]}\n{\"mode\":\"job\",\"id\":\"q1\",\"before\":[200,{\"id\":\"q1\",\"status\":\"queued\",\"canCancel\":true}],\"result\":\"applied\",\"after\":[200,{\"id\":\"q1\",\"status\":\"cancelled\",\"canCancel\":false}]}\n{\"mode\":\"job\",\"id\":\"q1\",\"before\":[200,{\"id\":\"q1\",\"status\":\"cancelled\",\"canCancel\":false}],\"result\":\"skipped\",\"after\":[200,{\"id\":\"q1\",\"status\":\"cancelled\",\"canCancel\":false}]}\n"
+  }
+]

@@ -1,0 +1,59 @@
+name: Fullstack governance
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Governance verification
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out project and comparison history
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '22.x'
+          package-manager-cache: false
+
+      - name: Install the locked project and toolkit
+        run: npm ci --include=dev
+
+      - name: Verify the project
+        id: verification
+        shell: bash
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          args=(verify)
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            : "${PR_BASE_SHA:?Pull request base SHA is required}"
+            args+=(--base "$PR_BASE_SHA")
+          fi
+          ./node_modules/.bin/governance "${args[@]}" --json > "$RUNNER_TEMP/governance-verify.json"
+
+      - name: Record unavailable verification evidence
+        id: evidence
+        if: always()
+        shell: bash
+        run: |
+          if [[ ! -s "$RUNNER_TEMP/governance-verify.json" ]]; then
+            printf '%s\n' '{"status":"UNVERIFIED","reason":"The verification step produced no report. See the job log."}' > "$RUNNER_TEMP/governance-verify.json"
+          fi
+
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: governance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/governance-verify.json
+          if-no-files-found: error

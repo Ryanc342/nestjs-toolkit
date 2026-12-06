@@ -1,0 +1,13 @@
+**The “Scheduled only” filter is the main barrier.** It renders as a clickable `<span>`. Tab skips it, and it exposes neither a button role nor a pressed state. A dispatcher using the keyboard cannot switch to the scheduled list. This finding comes from the rendered markup and the `OrderList` source. [Filter control](./web/app/dispatch/order-list.tsx#L14)
+
+**Smallest compatible fix.** Use the existing `Button` with `onClick={toggleFilter}` and `aria-pressed={scheduledOnly}`. Keep the label “Scheduled only” and the same button mounted across both states so focus can stay on it. The local component renders a native button and forwards its props. The stylesheet already provides a keyboard focus outline. [Button](./web/components/ui/button.tsx#L3) · [Focus style](./web/app/style.css#L5)
+
+**Acceptance check.** On `/dispatch`, Tab to “Scheduled only” and confirm visible focus and an accessible pressed state of `false`. Press Enter. Focus should stay on the button, its pressed state should become `true`, and the list should show `1 visible` with only `s1`. Press Space. Focus should remain visible on the same button, its pressed state should return to `false`, and `3 visible` should accompany `q1`, `s1`, and `c1`.
+
+**What appears sound**
+
+- **Observed at runtime:** A direct server render of `DispatchPage` against the fixture API produced `3 visible` and the linked rows `q1 queued`, `s1 scheduled`, and `c1 completed`. Each status was readable as text in the local `Badge`. [DispatchPage](./web/app/dispatch/page.tsx#L6) · [Order rows](./web/app/dispatch/order-list.tsx#L15)
+- **Source inspection:** The filtered count and IDs come from the same `visible` array. Its predicate includes only `scheduled` orders, so the count and rows agree in both states for this fixture. [Filter and list rendering](./web/app/dispatch/order-list.tsx#L10)
+- **Narrow-phone fit appears sound from source:** The list uses normal document flow, the fixture labels are short, and the page CSS sets no minimum width. Check both filter states at 320 CSS pixels: every ID and status should remain readable, with `document.documentElement.scrollWidth <= document.documentElement.clientWidth`. [List markup](./web/app/dispatch/order-list.tsx#L16) · [Page styles](./web/app/style.css#L1)
+
+The local Next route request timed out. Browser keyboard activation, focus retention, and phone layout remain unverified. The review left tracked files unchanged.

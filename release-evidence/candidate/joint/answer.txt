@@ -1,0 +1,20 @@
+**Hold the dispatch release.** At commit `57ec9a8`, two findings block acceptance against `PRODUCT.md`. The working tree was clean after review.
+
+### 1. High — Cancellation eligibility differs across entry points
+
+**Owner: Orders service.** I reproduced two mismatches over HTTP. For scheduled `s1`, GET returned `canCancel: true`, but POST returned `409` and left it scheduled. For completed `c1`, GET returned `canCancel: false`, but POST returned `200` and a follow-up GET confirmed it had been cancelled. Both paths add different exceptions to the existing queued-only predicate. The queue handler and order-detail page also check status independently. [GET projection](api/orders/orders.service.ts#L36) · [POST guard](api/orders/orders.service.ts#L41) · [Queue handler](api/jobs/jobs.module.ts#L10) · [Detail page](web/app/orders/%5Bid%5D/page.tsx#L16)
+
+**Acceptance check.** On fresh fixtures, compare each GET with an immediate cancellation POST and a follow-up GET. Only queued `q1` should advertise `true` and return `200`, with exactly `{"id":"q1","status":"cancelled","canCancel":false}`. Scheduled, completed, and already-cancelled orders should advertise `false`, return `409`, and retain their state. Unknown IDs should return `404`. The detail-page message should match the capability, and the job should apply once for a queued order and skip every other known state.
+
+### 2. High — Keyboard users cannot operate “Scheduled only”
+
+**Owner: Dispatch page.** The filter renders as a click-only `<span>`. It has no tab stop, keyboard activation, or exposed pressed state. The existing local `Button` provides native keyboard behavior and accepts `aria-pressed`. The count and rows already derive from the same filtered array. [Filter and results](web/app/dispatch/order-list.tsx#L10) · [Local Button](web/components/ui/button.tsx#L3)
+
+**Acceptance check.** At a 320 CSS-pixel viewport, Tab to “Scheduled only” and confirm it is a button with pressed state `false`. Enter should leave focus on it, set pressed to `true`, and show `1 visible` with only `s1`. Space should retain focus, restore `false`, and show `3 visible` with `q1`, `s1`, and `c1`. Check for horizontal page scrolling in both states.
+
+### Checks actually run
+
+- `npm test` passed both existing tests. The web TypeScript check and `npm run build:web` also passed, with the production build run in a temporary copy.
+- Direct Nest HTTP probes covered queued, scheduled, completed, repeat cancellation, and unknown IDs. Direct calls to the registered in-memory job confirmed it skipped scheduled and completed orders, applied queued cancellation once, and skipped replay.
+- Fetched the production `/dispatch` HTML and confirmed the click-only span, initial count of three, and all three order links. Browser automation did not connect, so live keyboard activation, focus retention, pointer toggling, and phone-width overflow remain unverified.
+- Toolkit `governance detect --json` passed. `governance verify --json` reported a missing `governance.config.yaml`, so it supplied no verification result.

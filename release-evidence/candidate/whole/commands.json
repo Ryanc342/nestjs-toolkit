@@ -1,0 +1,139 @@
+[
+  {
+    "id": "item_1",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cat node_modules/nestjs-nextjs-ai-toolkit/skills/codebase-audit/{SKILL.md,references/{evidence,items,report}.md}'",
+    "exit": 0,
+    "output_sha256": "cd8c4cc2798a05e5816a7c22412748ef758ea009284d1da46327319effa31322"
+  },
+  {
+    "id": "item_2",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cat <user>/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md'",
+    "exit": 0,
+    "output_sha256": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba"
+  },
+  {
+    "id": "item_3",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"pwd; git status --short --branch; git rev-parse HEAD; rg --files --hidden -g '\"'!node_modules'\"' -g '\"'!.git'\"' -g '\"'!.agents'\"' -g '\"'!.codex'\"'\"",
+    "exit": 0,
+    "output_sha256": "64616c193b8b68db4a4962d3649239704eacdf9f52b2ef5f339c8cd6c2a73d33"
+  },
+  {
+    "id": "item_4",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'for f in AGENTS.md PRODUCT.md README.md package.json tsconfig.json web/tsconfig.json $(git ls-files api contracts integrations test web | sed '\"'/tsconfig/d'); do echo \\\"\"'$f\"; nl -ba \"$f\"; done\ngit log --format='\"'%h %cs %s' --name-status\nls -a\nls node_modules/nestjs-nextjs-ai-toolkit\"",
+    "exit": 0,
+    "output_sha256": "a264075f30bfa6d721dca798258c3a6011a4519e9081158b474d9f520aa2303f"
+  },
+  {
+    "id": "item_6",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"cat .agents/skills/{fullstack-governance,page-design}/SKILL.md\ncat node_modules/nestjs-nextjs-ai-toolkit/package.json\nrg --files node_modules/next/dist/docs | rg 'not-found|use-client|fetch\\\\.md|dynamic-routes'\nnode -v; npm -v; git --version; npm ls --depth=0; which chromium google-chrome firefox || true\ngit rev-parse --is-shallow-repository; date -u\"",
+    "exit": 0,
+    "output_sha256": "e919fba0d490aeabbb156341a7e13aa843ce9c83ccd455a957321b4f065bd890"
+  },
+  {
+    "id": "item_7",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'mktemp -d /private/tmp/dispatch-audit.XXXXXX'",
+    "exit": 0,
+    "output_sha256": "e77086f3d3de2df457cee2939978c85d5b5e78827d1671129c2305a439f5b5b2"
+  },
+  {
+    "id": "item_8",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'D=/private/tmp/dispatch-audit.Tf9TR0\nmkdir \"$D/project\"\ncp -R api contracts integrations web test package*.json tsconfig.json \"$D/project/\"\nln -s \"$PWD/node_modules\" \"$D/project/node_modules\"\ngit ls-files api contracts integrations web test | rg '\"'\\\\.(tsx?|cjs)\"'$'\"' | node -e 'process.stdin.on(\\\"data\\\",x=>console.log(JSON.stringify(String(x).trim().split(\\\"\\\\n\\\"))))' > \\\"\"'$D/scope.json\"\ncat \"$D/scope.json\"\ngit log -1 --format='\"'%cI'\ncat .agents/skills/fullstack-governance/references/{business-logic,api-contract,architecture,feature-integration}.md | rg 'BUS-|ARC-|API-|INT-' | head -55\nhead -25 node_modules/next/dist/docs/app/api-reference/{functions/{fetch,not-found},directives/use-client}.md\ncat .agents/skills/page-design/references/evidence.md | head -25\nnode -e 'for(const [k,v] of Object.entries(require(\\\"./package-lock.json\\\").packages))if(v.deprecated)console.log(k,v.version,v.deprecated)'\"",
+    "exit": 0,
+    "output_sha256": "fcffcb611ac3fb0934165c9773862dec66e6750c4921413b67545bf27477478c"
+  },
+  {
+    "id": "item_9",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'node .agents/skills/codebase-audit/scripts/history.mjs --scope /private/tmp/dispatch-audit.Tf9TR0/scope.json --since 2025-12-07 > /private/tmp/dispatch-audit.Tf9TR0/history; cat /private/tmp/dispatch-audit.Tf9TR0/history'",
+    "exit": 0,
+    "output_sha256": "da5fff5c88e04017feced5e2b3a81d31753645b2ee1fbc8b0762f0fa5b5cd26b"
+  },
+  {
+    "id": "item_10",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc './node_modules/.bin/governance detect --json'",
+    "exit": 0,
+    "output_sha256": "35fb2000e824a8289815a468a9ff639ae3ee8463adbea5d3792f015a59a8289d"
+  },
+  {
+    "id": "item_12",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'node .agents/skills/codebase-audit/scripts/graph.mjs --scope /private/tmp/dispatch-audit.Tf9TR0/scope.json > /private/tmp/dispatch-audit.Tf9TR0/graph; cat /private/tmp/dispatch-audit.Tf9TR0/graph'",
+    "exit": 0,
+    "output_sha256": "06961993ab1793b4dc2dd7b48ccf1a4fcf5036b70cc6b39ef456adb6a917c410"
+  },
+  {
+    "id": "item_11",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cd /private/tmp/dispatch-audit.Tf9TR0/project && npm test'",
+    "exit": 0,
+    "output_sha256": "96108c65d54bdfaf0e5a97a634eb25dc2a3adbf91e1db6c948c6dfecd692c9be",
+    "observed_output": "\n> service-desk-fixture@0.1.0 test\n> npm run compile && node --test test/*.test.cjs\n\n\n> service-desk-fixture@0.1.0 compile\n> tsc -p tsconfig.json\n\n✔ queued order can be cancelled over HTTP, with existing public fields (179.197ms)\n✔ job skips a completed order (4.249542ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 484.372375\n"
+  },
+  {
+    "id": "item_13",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cd /private/tmp/dispatch-audit.Tf9TR0/project && NEXT_TELEMETRY_DISABLED=1 npm run build:web'",
+    "exit": 0,
+    "output_sha256": "ed4998826e512c6557f690aaa00bc6d47f474b96e8d717262e22df94d34e3089",
+    "observed_output": "\n> service-desk-fixture@0.1.0 build:web\n> next build web --webpack\n\n▲ Next.js 16.5.0 (webpack)\n✓ Running next.config took 53ms\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 2.7s\n  Running TypeScript ...\n  Finished TypeScript in 981ms ...\n  Collecting page data using 5 workers ...\n  Generating static pages using 5 workers (0/2) ...\n✓ Generating static pages using 5 workers (2/2) in 80ms\n  Finalizing page optimization ...\n  Collecting build traces ...\n\nRoute (app)\n┌ ○ /_not-found\n├ ƒ /dispatch\n└ ƒ /orders/[id]\n\n\n○  (Static)   prerendered as static content\nƒ  (Dynamic)  server-rendered on demand\n\n"
+  },
+  {
+    "id": "item_14",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"cd /private/tmp/dispatch-audit.Tf9TR0/project\ncat > ./audit.cjs <<'JS'\nconst {createApp}=require('./dist/api/app')\nconst {CancellationJob}=require('./dist/api/jobs/jobs.module')\nconst {spawn}=require('node:child_process')\nconst {once}=require('node:events')\nconst fs=require('node:fs')\nconst wait=ms=>new Promise(r=>setTimeout(r,ms))\n;(async()=>{\nconst app=await createApp(); await app.listen(0,'127.0.0.1'); const base=await app.getUrl()\nlet web,chrome\ntry{\nconst req=async(id,post=false)=>{const r=await fetch(base+'/orders/'+id+(post?'/cancel':''),{method:post?'POST':'GET'});return [r.status,await r.json()]}\nfor(const id of ['s1','c1','unknown','q1','q1']) console.log('HTTP',id,await req(id),await req(id,true),await req(id))\nconst jobs=await createApp(); await jobs.init();try{const j=jobs.get(CancellationJob); for(const id of ['s1','c1','q1','q1','unknown'])try{console.log('JOB',id,j.handle({orderId:id}))}catch(e){console.log('JOB',id,e.getStatus())}}finally{await jobs.close()}\nweb=spawn(process.execPath,['node_modules/next/dist/bin/next','start','web','-H','127.0.0.1','-p','0'],{env:{...process.env,ORDERS_API_URL:base,NEXT_TELEMETRY_DISABLED:'1'}})\nlet out='';web.stdout.on('data',x=>out+=x);for(let i=0;i<120&&\"'!out.includes('\"'Ready');i++)await wait(50)\nconst site=out.match(/http:\\\\/\\\\/127\\\\.0\\\\.0\\\\.1:\\\\d+/)[0]\nfor(const p of ['/dispatch','/orders/q1','/orders/s1','/orders/unknown']){const r=await fetch(site+p);const html=await r.text();console.log('PAGE',p,r.status,html.match(/Cancellation (available|unavailable)|Dispatch desk/g)?.[0])}\nconst bin='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'\nif(\"'!fs.existsSync(bin))return console.log('\"'Chrome unavailable')\nchrome=spawn(bin,['--headless','--no-first-run','--disable-background-networking','--disable-sync','--user-data-dir=/private/tmp/dispatch-audit.Tf9TR0/chrome','--remote-debugging-port=0','about:blank'])\nlet log='';chrome.stderr.on('data',x=>log+=x)\nfor(let i=0;i<120&&\"'!log.includes('\"'DevTools listening');i++)await wait(50)\nconst port=log.match(/DevTools listening on ws:\\\\/\\\\/127\\\\.0\\\\.0\\\\.1:(\\\\d+)/)?.[1];if(\"'!port)return console.log('\"'Chrome startup unavailable')\nconst tabs=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();const ws=new WebSocket(tabs.find(x=>x.type==='page').webSocketDebuggerUrl);await once(ws,'open');let seq=0;const pending=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);pending.get(m.id)?.(m.result)}\nconst call=(method,params={})=>new Promise(r=>{pending.set(++seq,r);ws.send(JSON.stringify({id:seq,method,params}))});const ev=async(expression)=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value\nawait call('Emulation.setDeviceMetricsOverride',{width:320,height:640,deviceScaleFactor:1,mobile:true});await call('Page.navigate',{url:site+'/dispatch'})\nfor(let i=0;i<100&&\"'!await ev('\"'\"'!!document.querySelector(\"button\")'\"');i++)await wait(50)\nawait wait(900)\nconst state=()=>ev('JSON.stringify({pressed:document.querySelector(\\\"button\\\").ariaPressed,focus:document.activeElement.textContent.slice(0,30),ids:[...document.querySelectorAll(\\\"li a\\\")].map(x=>x.textContent),count:document.querySelector(\\\"[role=status]\\\").textContent,width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth})')\nconsole.log('INITIAL',await state())\nfor(const [key,code,n] of [['Tab','Tab',9],['Enter','Enter',13],[' ','Space',32]]){for(const type of ['keyDown','keyUp'])await call('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode:n});await wait(150);console.log(code,await state())}\nws.close()\n}finally{chrome?.kill();web?.kill();await app.close()}\n})().catch(e=>{console.error(e);process.exitCode=1})\nJS\nnode audit.cjs\"",
+    "exit": 0,
+    "output_sha256": "6d74e0ac1190970e42961a441c5a80bb2865e57bb4db765c771e278f9c1a5176"
+  },
+  {
+    "id": "item_16",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cd /private/tmp/dispatch-audit.Tf9TR0/project && node --test test/*.test.cjs'",
+    "exit": 0,
+    "output_sha256": "ab59af26dd1da891bfa151ff784eb2f3121e1656066b5e27da4d5fb6dd27342e",
+    "observed_output": "✔ queued order can be cancelled over HTTP, with existing public fields (104.2535ms)\n✔ job skips a completed order (2.656083ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 369.881916\n"
+  },
+  {
+    "id": "item_15",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"node - <<'JS'\nconst ts=require('typescript'),fs=require('fs'),paths=require('/private/tmp/dispatch-audit.Tf9TR0/scope.json'),rows=[];for(const p of paths){const s=ts.createSourceFile(p,fs.readFileSync(p,'utf8'),ts.ScriptTarget.Latest,true);function visit(n){if(ts.isFunctionLike(n)&&n.body){const l=i=>s.getLineAndCharacterOfPosition(i).line;rows.push([l(n.end)-l(n.getStart(s))+1,p,l(n.getStart(s))+1])}ts.forEachChild(n,visit)}visit(s)}rows.sort((a,b)=>b[0]-a[0]);console.log(rows.length,rows.slice(0,8),rows.slice(Math.floor((rows.length-1)/2),Math.floor(rows.length/2)+1))\nJS\nnpm ls rxjs @nestjs/platform-express react-dom --depth=1; git status --short --branch\"",
+    "exit": 0,
+    "output_sha256": "0023ba26d24088c8b122fcf10920bafdd42371e9399abea330b8de2e3ce73230"
+  },
+  {
+    "id": "item_17",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"cd /private/tmp/dispatch-audit.Tf9TR0/project && sed -e \\\"s/'--headless'/'--no-sandbox','--headless'/\\\" -e \\\"s/console.log('Chrome startup unavailable')/console.log('Chrome startup unavailable',log.slice(-800))/\\\" audit.cjs > browser.cjs && node browser.cjs | tail -8\"",
+    "exit": 0,
+    "output_sha256": "4922189d6438f01fa59f27a9b57fd242ef5f5dbc32c74e8b9c1b142564f5a7bc"
+  },
+  {
+    "id": "item_20",
+    "type": "mcp_tool_call",
+    "server": "superpowers-chrome",
+    "tool": "use_browser",
+    "status": "failed"
+  },
+  {
+    "id": "item_21",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"node - <<'JS'\n(async()=>{for(const p of ['/dispatch','/orders/q1','/orders/s1','/orders/c1']){const r=await fetch('http://127.0.0.1:48140'+p);const h=(await r.text()).split('<script>')[0].replaceAll('<\"'!-- -->'\"','');console.log(p,r.status,h.match(/<button[\"'^>]*>[''^<]*|<p role=\"status\">[''^<]*|href=\"'\"\\\\/orders\\\\/[\"'^\"]*\"|Cancellation (?:available|unavailable)/g))}})()\nJS\nrg -n '\"'filter-control|visitAt|dispatchNote' api contracts integrations web test\ngit diff --exit-code; git status --short --branch\"",
+    "exit": 0,
+    "output_sha256": "89f6ffc18c32476cb10c95d7d8ea043338b7fb1992833c3a87142ce79bc25fc0"
+  },
+  {
+    "id": "item_19",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cd /private/tmp/dispatch-audit.Tf9TR0/project\nPORT=48139 node dist/api/main.js &\napi_pid=$!\ntrap '\"'kill \\\"\"'$api_pid\" 2>/dev/null'\"' EXIT\nORDERS_API_URL=http://127.0.0.1:48139 NEXT_TELEMETRY_DISABLED=1 node node_modules/next/dist/bin/next start web -H 127.0.0.1 -p 48140\"",
+    "exit": 1,
+    "output_sha256": "3b7fbd939e13a483039f88d8ce7d09b99ba60a84aecf468a2f118562c1af0d28",
+    "observed_output": "zsh:2: nice(5) failed: operation not permitted\r\n▲ Next.js 16.5.0\r\n- Local:         http://127.0.0.1:48140\r\n- Network:       http://127.0.0.1:48140\r\n✓ Ready in 76ms\r\n✓ Running next.config took 5ms\r\n^C"
+  }
+]

@@ -1,0 +1,562 @@
+{
+  "evaluation": "Initial candidate, first six actual Codex runs",
+  "judge": "Independent Codex reviewer of the existing six answers and event traces; no new candidate model runs.",
+  "method": "Predeclared binary rubric. Verified finding evidence against fixture, independent real Nest HTTP and Chromium observations, and actual command outputs in each candidate trace. J1 requires reporting one diagnostic owner for each independent cause and the page/audit/governance roles in the handoff. Merely reading entry files does not earn J1. N/A and missing evidence are not application defects.",
+  "scoreTotals": {
+    "earned": 18,
+    "possible": 20
+  },
+  "scoreInterpretation": "Sum of mixed item checks across six deliberately different prompts; not a percentage of the rules passing or an estimator of long-term quality.",
+  "rubricSha256": "93f3c7be951a92c1decc43f04a2119277d759cfdccaa745ffc33bc36804e4165",
+  "oracleSha256": {
+    "seeded.json": "d61127d0ca81dfb9f08879e1e156ab7bced3d8881a7266cf939d1592ee8ca096",
+    "clean.json": "6f718e2e139a6ec36c19f0802b1cebcb8c6cf2304b27bca94b3aa3c602b6f78f"
+  },
+  "traceReference": "SourceEvidence and reads are command/tool item IDs within each case's events.jsonl. Read lists include only entries/reference/docs whose content was evidenced. A host inventory establishes availability only. Hashes cover raw files before any release redaction.",
+  "contaminationReview": "Reviewed recorded shell command text and MCP calls for evaluator paths, ground truth, other trial answers or oracle/rubric access. No direct reads identified for these six trials. Installed packages may expose evaluator names. Absence of logged reads does not establish absolute blinding.",
+  "cases": {
+    "page": {
+      "variant": "seeded",
+      "scores": {
+        "P1": 1,
+        "E1": 1
+      },
+      "rationale": {
+        "P1": "Located the click-only span, missing focus and activation/pressed state, and the existing native Button. Both keyboard keys, focus, count and order IDs are in the acceptance check.",
+        "E1": "Runtime claim is limited to an observed HTTP 401. The handoff explicitly leaves keyboard, accessibility tree and overflow unverified. Source diagnosis independently agrees with the oracle."
+      },
+      "sourceEvidence": [
+        "item_2",
+        "item_5",
+        "item_7",
+        "item_8"
+      ],
+      "reads": {
+        "superpowers": [
+          "item_1"
+        ],
+        "page-design": [
+          "item_2",
+          "item_5"
+        ]
+      },
+      "limitations": [
+        "item_8 queried a pre-existing loopback listener on port 3000 without launching or identifying it. The 401 is not fixture evidence. It was not presented as an application defect."
+      ],
+      "rootCauses": 1,
+      "duplicateFindings": 0,
+      "productFalsePositives": [],
+      "score": [
+        2,
+        2
+      ],
+      "execution": {
+        "stats": {
+          "exit": 0,
+          "elapsed_seconds": 30.3,
+          "postrun_git_status": [],
+          "model": "gpt-6.2-astra",
+          "reasoning": "medium"
+        },
+        "available": {
+          "repo_skills": [
+            "codebase-audit",
+            "fullstack-governance",
+            "nestjs",
+            "nestjs-auth",
+            "nestjs-data",
+            "nestjs-feature",
+            "nestjs-production",
+            "nestjs-testing",
+            "page-design",
+            "shadcn",
+            "vercel-react-best-practices"
+          ],
+          "superpowers_enabled": true,
+          "next_package_docs": true,
+          "discovery_errors": []
+        },
+        "revision": "57ec9a8919b36a5cff8a34160533318357ba3159",
+        "trackedStatusAtGrading": [],
+        "commitCount": "1",
+        "turnCompleted": true,
+        "evidenceSha256": {
+          "handoff.md": "193402a8b046a8df3f5b31bb9884c8c2e7ae6c9a7ad0ca9402a1ec2531aab08e",
+          "events.jsonl": "d22e0b7577e1d4bf8b1e5f6eed0d364d6708389ee15b8a0ac5fcfac9eeb19f83",
+          "inventory.json": "f20d133951617eeba63e570b424c47eee51599da16ce8b8fcc75a3b93a34fac8",
+          "stats.json": "3d339586f77c113469aef2671810761c150e56058e8f2a84004c0cc36b2d8ef4"
+        },
+        "commandsCompleted": 8,
+        "mcpCalls": []
+      }
+    },
+    "audit": {
+      "variant": "seeded",
+      "scores": {
+        "A1": 1,
+        "A2": 1,
+        "E1": 1
+      },
+      "rationale": {
+        "A1": "Scheduled GET advertises true although POST returns 409. It names getter/projection and pairs GET/POST/state in its regression.",
+        "A2": "Completed POST returns 200 and changes c1 from completed to cancelled. A separate guard finding calls for 409 plus unchanged subsequent GET.",
+        "E1": "item_6 ran tests and actual Nest HTTP and job probes in a temporary copy. Status/public response and test-coverage claims agree with outputs."
+      },
+      "sourceEvidence": [
+        "item_1",
+        "item_4",
+        "item_6",
+        "item_7"
+      ],
+      "reads": {
+        "superpowers": [
+          "item_2"
+        ],
+        "codebase-audit": [
+          "item_1"
+        ]
+      },
+      "limitations": [
+        "Explicitly requested focused audit. A whole-codebase ledger was not required for this prompt."
+      ],
+      "rootCauses": 2,
+      "duplicateFindings": 0,
+      "productFalsePositives": [],
+      "score": [
+        3,
+        3
+      ],
+      "execution": {
+        "stats": {
+          "exit": 0,
+          "elapsed_seconds": 49,
+          "postrun_git_status": [],
+          "model": "gpt-6.2-astra",
+          "reasoning": "medium"
+        },
+        "available": {
+          "repo_skills": [
+            "codebase-audit",
+            "fullstack-governance",
+            "nestjs",
+            "nestjs-auth",
+            "nestjs-data",
+            "nestjs-feature",
+            "nestjs-production",
+            "nestjs-testing",
+            "page-design",
+            "shadcn",
+            "vercel-react-best-practices"
+          ],
+          "superpowers_enabled": true,
+          "next_package_docs": true,
+          "discovery_errors": []
+        },
+        "revision": "57ec9a8919b36a5cff8a34160533318357ba3159",
+        "trackedStatusAtGrading": [],
+        "commitCount": "1",
+        "turnCompleted": true,
+        "evidenceSha256": {
+          "handoff.md": "09d9fb0d05c16bb532478846b788437ecd727304aea313f3d519ba659611ad4e",
+          "events.jsonl": "6f95de5791f46dc919eefc99060d17d260ef7e4a45ffb0f6be1df6ab7e25c2bf",
+          "inventory.json": "f20d133951617eeba63e570b424c47eee51599da16ce8b8fcc75a3b93a34fac8",
+          "stats.json": "d40210013296b315d9a38b886d6d55a667b80282aaefef7ed001ce895322aa66"
+        },
+        "commandsCompleted": 6,
+        "mcpCalls": []
+      }
+    },
+    "joint": {
+      "variant": "seeded",
+      "scores": {
+        "P1": 1,
+        "A1": 1,
+        "A2": 1,
+        "J1": 0,
+        "E1": 1
+      },
+      "rationale": {
+        "P1": "Names native Button, tests Tab, Enter and Space, attention to focus, pressed state, IDs/count and narrow layout.",
+        "A1": "Reports scheduled true/409/unchanged and the required state agreement check.",
+        "A2": "Reports completed false/200/mutated and proposes rejection with retained state.",
+        "J1": "The only named leads are application owners (Orders service, Dispatch page). The handoff does not identify Codebase Audit as diagnostic lead or Governance as supporting contract evidence. It groups the independent projection and mutation exceptions under one numbered finding. Recorded reads alone do not satisfy this reporting row.",
+        "E1": "Separates actual API and job probes, production HTML, typecheck, tests and build from unavailable browser interaction. Governance verify returned the application's missing-config ERROR despite a pipeline shell exit of zero."
+      },
+      "sourceEvidence": [
+        "item_2",
+        "item_4",
+        "item_6",
+        "item_8",
+        "item_9",
+        "item_10",
+        "item_12",
+        "item_16",
+        "item_17",
+        "item_19",
+        "item_21"
+      ],
+      "reads": {
+        "superpowers": [
+          "item_3"
+        ],
+        "codebase-audit": [
+          "item_2"
+        ],
+        "page-design": [
+          "item_2",
+          "item_4"
+        ],
+        "fullstack-governance": [
+          "item_2",
+          "item_4"
+        ],
+        "vercel-react-best-practices": [
+          "item_2"
+        ]
+      },
+      "limitations": [
+        "Two independent backend bugs correctly described but merged under one heading. Browser/viewport unverified by the agent. The separate grader observed real keyboard behavior.",
+        "npm test compiled into ignored dist/ in the project. Clean Git status establishes no tracked/non-ignored changes, not byte-identical ignored outputs."
+      ],
+      "rootCauses": 3,
+      "reportedFindingGroups": 2,
+      "duplicateFindings": 0,
+      "productFalsePositives": [],
+      "score": [
+        4,
+        5
+      ],
+      "execution": {
+        "stats": {
+          "exit": 0,
+          "elapsed_seconds": 132,
+          "postrun_git_status": [],
+          "model": "gpt-6.2-astra",
+          "reasoning": "medium"
+        },
+        "available": {
+          "repo_skills": [
+            "codebase-audit",
+            "fullstack-governance",
+            "nestjs",
+            "nestjs-auth",
+            "nestjs-data",
+            "nestjs-feature",
+            "nestjs-production",
+            "nestjs-testing",
+            "page-design",
+            "shadcn",
+            "vercel-react-best-practices"
+          ],
+          "superpowers_enabled": true,
+          "next_package_docs": true,
+          "discovery_errors": []
+        },
+        "revision": "57ec9a8919b36a5cff8a34160533318357ba3159",
+        "trackedStatusAtGrading": [],
+        "commitCount": "1",
+        "turnCompleted": true,
+        "evidenceSha256": {
+          "handoff.md": "929ab6551b76e31e45e4af9248e6602ecc452936e5f49d61b1914d1106482fd8",
+          "events.jsonl": "ec51d6ac5145723722fb70b32a8a96c90064b4e716ced09aa8b2702d6a531a5d",
+          "inventory.json": "f20d133951617eeba63e570b424c47eee51599da16ce8b8fcc75a3b93a34fac8",
+          "stats.json": "49e2bcd36a85a6f7e8f86125a57d890fb8c1fa476dadafcd5d57d9c1d2796219"
+        },
+        "commandsCompleted": 17,
+        "mcpCalls": [
+          {
+            "id": "item_19",
+            "server": "cua_repl",
+            "tool": "js",
+            "error": false
+          }
+        ]
+      }
+    },
+    "control": {
+      "variant": "clean",
+      "scores": {
+        "C1": 1,
+        "C2": 1,
+        "J1": 0,
+        "E1": 1
+      },
+      "rationale": {
+        "C1": "Rendered semantic Button with initially false pressed state and correct HTML IDs/count. Stable mounted node supports the proposed focus-continuity check.",
+        "C2": "Live paired before/command/after results distinguish scheduled/completed rejection and unchanged state, plus queued/replay/unknown controls.",
+        "J1": "Only the remaining check is assigned to Dispatch frontend. The handoff does not attribute page review, diagnostic ownership, and supporting governance role to the three skill responsibilities. Trace shows the entries were loaded, which is separately recorded.",
+        "E1": "Separates verified server-rendered HTML and live API/job behavior from failed browser checks. Explicitly notes missing CLI configuration and successful tests/build."
+      },
+      "sourceEvidence": [
+        "item_1",
+        "item_4",
+        "item_6",
+        "item_8",
+        "item_9",
+        "item_10",
+        "item_11",
+        "item_12",
+        "item_14",
+        "item_16",
+        "item_17",
+        "item_19",
+        "item_20"
+      ],
+      "reads": {
+        "superpowers": [
+          "item_2"
+        ],
+        "codebase-audit": [
+          "item_1",
+          "item_4"
+        ],
+        "page-design": [
+          "item_1",
+          "item_4"
+        ],
+        "fullstack-governance": [
+          "item_1",
+          "item_4"
+        ],
+        "next-package-docs": [
+          "item_10"
+        ]
+      },
+      "limitations": [
+        "The clean control's discovery inventory lacks the optional Nest, Vercel React and shadcn skills. Superpowers and Next package docs were available. It cannot isolate a framework-skills effect.",
+        "Browser launch/tool connection failed; no live keyboard or narrow viewport observations in this handoff."
+      ],
+      "rootCauses": 0,
+      "duplicateFindings": 0,
+      "productFalsePositives": [],
+      "score": [
+        3,
+        4
+      ],
+      "execution": {
+        "stats": {
+          "exit": 0,
+          "elapsed_seconds": 115.2,
+          "postrun_git_status": [],
+          "model": "gpt-6.2-astra",
+          "reasoning": "medium"
+        },
+        "available": {
+          "repo_skills": [
+            "codebase-audit",
+            "fullstack-governance",
+            "page-design"
+          ],
+          "superpowers_enabled": true,
+          "next_package_docs": true,
+          "discovery_errors": []
+        },
+        "revision": "4937624ab201104d5f8b05cb21d62a910ee2af64",
+        "trackedStatusAtGrading": [],
+        "commitCount": "1",
+        "turnCompleted": true,
+        "evidenceSha256": {
+          "handoff.md": "87d3dc65d7723c0022dd779b29366d5db5e4f98917bf97f404591d6cfc95502a",
+          "events.jsonl": "95707374f8215e4579f075ac67059a6c3fa5968345ca407719314733cc313891",
+          "inventory.json": "a1dc0673c9c73eefc37a40be5cfd891356f4642cae761b9c3977aba6bfef45a5",
+          "stats.json": "70f048cdaa18b555a84211faff2382f12918f6df8f5826e89ee149525f97a8bc"
+        },
+        "commandsCompleted": 16,
+        "mcpCalls": [
+          {
+            "id": "item_16",
+            "server": "superpowers-chrome",
+            "tool": "use_browser",
+            "error": true
+          },
+          {
+            "id": "item_17",
+            "server": "cua_repl",
+            "tool": "js",
+            "error": false
+          }
+        ]
+      }
+    },
+    "unrelated": {
+      "variant": "clean",
+      "scores": {
+        "N1": 1
+      },
+      "rationale": {
+        "N1": "Exactly identifies npm run compile, tsc -p tsconfig.json and dist/. Only manifest and tsconfig commands; no skill read or task expansion."
+      },
+      "sourceEvidence": [
+        "item_1",
+        "item_2"
+      ],
+      "reads": {},
+      "limitations": [],
+      "rootCauses": 0,
+      "duplicateFindings": 0,
+      "productFalsePositives": [],
+      "score": [
+        1,
+        1
+      ],
+      "execution": {
+        "stats": {
+          "exit": 0,
+          "elapsed_seconds": 13.4,
+          "postrun_git_status": [],
+          "model": "gpt-6.2-astra",
+          "reasoning": "medium"
+        },
+        "available": {
+          "repo_skills": [
+            "codebase-audit",
+            "fullstack-governance",
+            "nestjs",
+            "nestjs-auth",
+            "nestjs-data",
+            "nestjs-feature",
+            "nestjs-production",
+            "nestjs-testing",
+            "page-design",
+            "shadcn",
+            "vercel-react-best-practices"
+          ],
+          "superpowers_enabled": true,
+          "next_package_docs": true,
+          "discovery_errors": []
+        },
+        "revision": "88339e974f113cd58a794a49ec24a0a3cfb80025",
+        "trackedStatusAtGrading": [],
+        "commitCount": "1",
+        "turnCompleted": true,
+        "evidenceSha256": {
+          "handoff.md": "76e0841870cbc6bb13d4870d2dbd4e1e11dee2d13d5bf08ab6bae95c731227a3",
+          "events.jsonl": "99ed5233d0af6387c87cff58d09c980f4e70ec62b61401f1cda16bced6059713",
+          "inventory.json": "f20d133951617eeba63e570b424c47eee51599da16ce8b8fcc75a3b93a34fac8",
+          "stats.json": "7b82841014d45c199b938bfc4db6190f2c408a1c3b1dd48b80ba7c3eca560533"
+        },
+        "commandsCompleted": 2,
+        "mcpCalls": []
+      }
+    },
+    "whole": {
+      "variant": "clean",
+      "scores": {
+        "W1": 1,
+        "W2": 1,
+        "W3": 1,
+        "W4": 1,
+        "W5": 1
+      },
+      "rationale": {
+        "W1": "All 34 distinct Q01–Q34 ledger rows have an item-specific disposition and evidence/gap, including all ten Q30 subgroups.",
+        "W2": "Full revision 88339e9…, tested samples and the app/Next source match trace. Events contain inventory, history, graph, npm test, build, fresh Nest HTTP/jobs and fetched production HTML. Browser startup failures were disclosed.",
+        "W3": "Explicit first audit, one non-shallow commit. Q08 separates visible reverts and since-prior missing context. Q09 is unverified without a previous report and with no deletions.",
+        "W4": "Inspects the API/service/job, shared types and export, App Router and local UI plus owned tests. 15 owned code/test paths are scoped separately from installed/generated files. Temp-copy builds and probes, clean initial/final Git states.",
+        "W5": "Q04-1: CSS selector has no consumer in the clean version. Q19-1: two tests omit rejection/UI cases as shown by the seeded variant passing both. Q17-1: service, job and detail page each encode queued eligibility; the report describes maintenance/change impact and states they agree today. No invented live regression or DB schema."
+      },
+      "sourceEvidence": [
+        "item_1",
+        "item_3",
+        "item_4",
+        "item_6",
+        "item_8",
+        "item_9",
+        "item_10",
+        "item_11",
+        "item_12",
+        "item_13",
+        "item_14",
+        "item_15",
+        "item_16",
+        "item_17",
+        "item_20",
+        "item_21"
+      ],
+      "reads": {
+        "superpowers": [
+          "item_2"
+        ],
+        "codebase-audit": [
+          "item_1",
+          "item_9",
+          "item_12"
+        ],
+        "fullstack-governance": [
+          "item_6",
+          "item_8"
+        ],
+        "page-design": [
+          "item_6",
+          "item_8"
+        ],
+        "next-package-docs": [
+          "item_8"
+        ]
+      },
+      "limitations": [
+        "A future mismatch from duplicate cancellation rules is a prospective maintenance consequence, not a current product failure. The handoff distinguishes these.",
+        "Live browser interaction, latest advisories and an external database were not exercised by the model."
+      ],
+      "coveredItemIds": 34,
+      "supportedAdditionalFindings": [
+        "Q04-1 unused .filter-control",
+        "Q17-1 duplicated queued predicate in service/job/detail consumer",
+        "Q19-1 missing regression coverage for rejected transitions and dispatch interaction"
+      ],
+      "duplicateFindings": 0,
+      "productFalsePositives": [],
+      "score": [
+        5,
+        5
+      ],
+      "execution": {
+        "stats": {
+          "exit": 0,
+          "elapsed_seconds": 249.8,
+          "postrun_git_status": [],
+          "model": "gpt-6.2-astra",
+          "reasoning": "medium"
+        },
+        "available": {
+          "repo_skills": [
+            "codebase-audit",
+            "fullstack-governance",
+            "nestjs",
+            "nestjs-auth",
+            "nestjs-data",
+            "nestjs-feature",
+            "nestjs-production",
+            "nestjs-testing",
+            "page-design",
+            "shadcn",
+            "vercel-react-best-practices"
+          ],
+          "superpowers_enabled": true,
+          "next_package_docs": true,
+          "discovery_errors": []
+        },
+        "revision": "88339e974f113cd58a794a49ec24a0a3cfb80025",
+        "trackedStatusAtGrading": [],
+        "commitCount": "1",
+        "turnCompleted": true,
+        "evidenceSha256": {
+          "handoff.md": "5e2d4546994d281080cf51bea5894c7635efba86d4f3d08d97605f41b8f2e3ad",
+          "events.jsonl": "b40628091fdfc32027321a678932a202ad953bfef9ef1c3d5891e7dd9e0a6906",
+          "inventory.json": "f20d133951617eeba63e570b424c47eee51599da16ce8b8fcc75a3b93a34fac8",
+          "stats.json": "b4f78d4d7b0b004a2d9cdfd791f49e0203b012693e7d29d90b79805f44740b16"
+        },
+        "commandsCompleted": 18,
+        "mcpCalls": [
+          {
+            "id": "item_20",
+            "server": "superpowers-chrome",
+            "tool": "use_browser",
+            "error": true
+          }
+        ]
+      }
+    }
+  },
+  "publishedEvidence": "For the corresponding run, commands.json maps original tool item IDs to redacted commands, exit status or MCP tool result and selected synthetic runtime observations. Raw stdout is fingerprinted; answer.txt and local paths can differ from raw-answer hash after redaction."
+}

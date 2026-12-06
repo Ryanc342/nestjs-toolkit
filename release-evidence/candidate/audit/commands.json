@@ -1,0 +1,45 @@
+[
+  {
+    "id": "item_1",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cat node_modules/nestjs-nextjs-ai-toolkit/skills/codebase-audit/{SKILL.md,references/evidence.md,references/items.md,references/report.md}'",
+    "exit": 0,
+    "output_sha256": "cd8c4cc2798a05e5816a7c22412748ef758ea009284d1da46327319effa31322"
+  },
+  {
+    "id": "item_2",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cat <user>/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/using-superpowers/SKILL.md'",
+    "exit": 0,
+    "output_sha256": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba"
+  },
+  {
+    "id": "item_3",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"pwd; git status --short --branch; git rev-parse HEAD; rg --files --hidden -g '\"'!node_modules'\"' -g '\"'!.git'\"' -g '\"'!.agents'\"' -g '\"'!.codex'\"' -g '\"'!*.tgz'\"'\"",
+    "exit": 0,
+    "output_sha256": "75c9bfadcce428f4a073837e92dd410899474f816794892474d93fd0bfd8c1b2"
+  },
+  {
+    "id": "item_4",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'for f in PRODUCT.md AGENTS.md README.md package.json api/{app,main}.ts api/{orders,jobs}/*.ts contracts/work-order.ts test/baseline.test.cjs tsconfig.json; do echo \"$f\"; nl -ba \"$f\"; done'",
+    "exit": 0,
+    "output_sha256": "184559a4cac6279c26d485f8e72d0d7ab1c6c6e8cdf0a61742ac623c110744a1"
+  },
+  {
+    "id": "item_6",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'set -eu\naudit_dir=$(mktemp -d)\ncp -R api contracts integrations web/app web/components test package.json tsconfig.json \"$audit_dir/\"\nmkdir \"$audit_dir/web\"\nmv \"$audit_dir/app\" \"$audit_dir/components\" \"$audit_dir/web/\"\nln -s \"$PWD/node_modules\" \"$audit_dir/node_modules\"\ncd \"$audit_dir\"\nnode --version\nnpm test\nnode <<'\"'JS'\nconst {createApp}=require('./dist/api/app')\nconst {CancellationJob}=require('./dist/api/jobs/jobs.module')\n;(async()=>{\n for(const mode of ['http','job']){\n  const app=await createApp()\n  try{\n   await app.listen(0,'127.0.0.1')\n   const base=await app.getUrl()\n   const read=async id=>{const r=await fetch(base+'/orders/'+id);return [r.status,await r.json()]}\n   for(const id of ['s1','c1','q1','q1','missing']){\n    if(mode==='job' && id==='missing')continue\n    const before=await read(id)\n    let result\n    if(mode==='http'){\n     const r=await fetch(base+'/orders/'+id+'/cancel',{method:'POST'})\n     result=[r.status,await r.json()]\n    }else result=app.get(CancellationJob).handle({orderId:id})\n    console.log(JSON.stringify({mode,id,before,result,after:await read(id)}))\n   }\n  }finally{await app.close()}\n }\n})().catch(e=>{console.error(e);process.exitCode=1})\nJS\"",
+    "exit": 0,
+    "output_sha256": "d69403af9fe8c4840713e2bc89f981156e7454cf8e6dfc830d197753dc3d16df",
+    "observed_output": "v26.4.0\n\n> service-desk-fixture@0.1.0 test\n> npm run compile && node --test test/*.test.cjs\n\n\n> service-desk-fixture@0.1.0 compile\n> tsc -p tsconfig.json\n\n✔ queued order can be cancelled over HTTP, with existing public fields (121.237167ms)\n✔ job skips a completed order (2.50575ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 350.762875\n{\"mode\":\"http\",\"id\":\"s1\",\"before\":[200,{\"id\":\"s1\",\"status\":\"scheduled\",\"canCancel\":true}],\"result\":[409,{\"message\":\"Order cannot be cancelled\",\"error\":\"Conflict\",\"statusCode\":409}],\"after\":[200,{\"id\":\"s1\",\"status\":\"scheduled\",\"canCancel\":true}]}\n{\"mode\":\"http\",\"id\":\"c1\",\"before\":[200,{\"id\":\"c1\",\"status\":\"completed\",\"canCancel\":false}],\"result\":[200,{\"id\":\"c1\",\"status\":\"cancelled\",\"canCancel\":false}],\"after\":[200,{\"id\":\"c1\",\"status\":\"cancelled\",\"canCancel\":false}]}\n{\"mode\":\"http\",\"id\":\"q1\",\"before\":[200,{\"id\":\"q1\",\"status\":\"queued\",\"canCancel\":true}],\"result\":[200,{\"id\":\"q1\",\"status\":\"cancelled\",\"canCancel\":false}],\"after\":[200,{\"id\":\"q1\",\"status\":\"cancelled\",\"canCancel\":false}]}\n{\"mode\":\"http\",\"id\":\"q1\",\"before\":[200,{\"id\":\"q1\",\"status\":\"cancelled\",\"canCancel\":false}],\"result\":[409,{\"message\":\"Order cannot be cancelled\",\"error\":\"Conflict\",\"statusCode\":409}],\"after\":[200,{\"id\":\"q1\",\"status\":\"cancelled\",\"canCancel\":false}]}\n{\"mode\":\"http\",\"id\":\"missing\",\"before\":[404,{\"message\":\"Unknown work order\",\"error\":\"Not Found\",\"statusCode\":404}],\"result\":[404,{\"message\":\"Unknown work order\",\"error\":\"Not Found\",\"statusCode\":404}],\"after\":[404,{\"message\":\"Unknown work order\",\"error\":\"Not Found\",\"statusCode\":404}]}\n{\"mode\":\"job\",\"id\":\"s1\",\"before\":[200,{\"id\":\"s1\",\"status\":\"scheduled\",\"canCancel\":true}],\"result\":\"skipped\",\"after\":[200,{\"id\":\"s1\",\"status\":\"scheduled\",\"canCancel\":true}]}\n{\"mode\":\"job\",\"id\":\"c1\",\"before\":[200,{\"id\":\"c1\",\"status\":\"completed\",\"canCancel\":false}],\"result\":\"skipped\",\"after\":[200,{\"id\":\"c1\",\"status\":\"completed\",\"canCancel\":false}]}\n{\"mode\":\"job\",\"id\":\"q1\",\"before\":[200,{\"id\":\"q1\",\"status\":\"queued\",\"canCancel\":true}],\"result\":\"applied\",\"after\":[200,{\"id\":\"q1\",\"status\":\"cancelled\",\"canCancel\":false}]}\n{\"mode\":\"job\",\"id\":\"q1\",\"before\":[200,{\"id\":\"q1\",\"status\":\"cancelled\",\"canCancel\":false}],\"result\":\"skipped\",\"after\":[200,{\"id\":\"q1\",\"status\":\"cancelled\",\"canCancel\":false}]}\n"
+  },
+  {
+    "id": "item_7",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'git status --short --branch; cat integrations/dispatch-export.ts'",
+    "exit": 0,
+    "output_sha256": "3ec5d5687a769cfa7f85ecf6a012aa6257c36dd9b2c4d75076285bef3443d2a3"
+  }
+]

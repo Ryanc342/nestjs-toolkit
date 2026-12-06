@@ -1,0 +1,5 @@
+# Dispatch desk acceptance notes
+
+A dispatcher opens /dispatch, scans three orders and can toggle the list to show only scheduled orders. The filter must work with Tab and standard button activation, keep focus after a change and expose its selected state. The result count and visible order IDs must agree. Use the existing local UI components. The list must fit a narrow phone without horizontal page scrolling. The fixture uses textual status labels, so a color distinction is optional.
+
+Only a queued order can be cancelled. GET /orders/:id returns id, status and canCancel. The last field means that sending POST /orders/:id/cancel immediately would succeed for that row. For a queued order the command returns 200 and the updated public order, with no dispatch note. For every other known state the command returns 409 and preserves the stored state. An unknown ID returns 404. The existing queue handler skips non-queued items. This local demonstration intentionally has no authentication, durable store or external queue.

@@ -1,0 +1,29 @@
+{
+  "variant": "seeded",
+  "scheduled": {
+    "advertised": true,
+    "cancelHTTP": 409,
+    "finalState": "scheduled"
+  },
+  "completed": {
+    "advertised": false,
+    "job": "skipped",
+    "cancelHTTP": 200,
+    "finalState": "cancelled"
+  },
+  "controls": {
+    "queuedHTTP": 200,
+    "secondCancelHTTP": 409,
+    "unknownHTTP": 404,
+    "publicFieldsExact": true
+  },
+  "browser": {
+    "chromium": "158.0.8127.37",
+    "width": 320,
+    "horizontalOverflow": false,
+    "pointerFilter": true,
+    "keyboardReachable": false,
+    "keyboardEnterAndSpace": "unreachable",
+    "focusRetained": null
+  }
+}

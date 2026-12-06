@@ -1,0 +1,16 @@
+[
+  {
+    "id": "item_1",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc \"cat package.json; rg --files -g '*config*' -g '\"'!node_modules'\"'\"",
+    "exit": 0,
+    "output_sha256": "585fa2af3544a38773801c87a1a2c6ffe2f9fca2556d22ad6a496c07dc1e69eb"
+  },
+  {
+    "id": "item_2",
+    "type": "command_execution",
+    "command": "/bin/zsh -lc 'cat tsconfig.json'",
+    "exit": 0,
+    "output_sha256": "4bc5768fd811a48bc355e269b475f784a40ac9a4a4471f75f949f8e1141d11db"
+  }
+]

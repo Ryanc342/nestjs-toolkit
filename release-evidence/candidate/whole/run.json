@@ -1,0 +1,8 @@
+{
+  "exit": 0,
+  "elapsed_seconds": 249.8,
+  "postrun_git_status": [],
+  "model": "gpt-6.2-astra",
+  "reasoning": "medium",
+  "fixture_commit": "88339e974f113cd58a794a49ec24a0a3cfb80025"
+}

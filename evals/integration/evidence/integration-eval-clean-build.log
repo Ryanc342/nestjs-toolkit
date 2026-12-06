@@ -1,0 +1,26 @@
+
+> service-desk-fixture@0.1.0 build:web
+> next build web --webpack
+
+▲ Next.js 16.5.0 (webpack)
+✓ Running next.config took 11ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1889ms
+  Running TypeScript ...
+  Finished TypeScript in 596ms ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/2) ...
+✓ Generating static pages using 5 workers (2/2) in 49ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /_not-found
+├ ƒ /dispatch
+└ ƒ /orders/[id]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

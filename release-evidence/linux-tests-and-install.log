@@ -1,0 +1,433 @@
+debconf: delaying package configuration, since apt-utils is not installed
+npm notice
+npm notice New major version of npm available! 10.9.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> nestjs-nextjs-ai-toolkit@0.3.0 test
+> npm run build && node --test tests/*.test.mjs
+
+
+> nestjs-nextjs-ai-toolkit@0.3.0 build
+> tsc -p tsconfig.json
+
+TAP version 13
+# (node:3369) ExperimentalWarning: glob is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: npm reports unresolved declared workspace packages outside roots without classifying external or excluded examples as local
+ok 1 - npm reports unresolved declared workspace packages outside roots without classifying external or excluded examples as local
+  ---
+  duration_ms: 12.461084
+  ...
+# Subtest: pnpm reports unresolved declared workspace packages outside roots without classifying external or excluded examples as local
+ok 2 - pnpm reports unresolved declared workspace packages outside roots without classifying external or excluded examples as local
+  ---
+  duration_ms: 10.592416
+  ...
+# Subtest: prior graph retains pnpm workspace package identities outside sparse source roots
+ok 3 - prior graph retains pnpm workspace package identities outside sparse source roots
+  ---
+  duration_ms: 68.119666
+  ...
+# Subtest: verbatim inline type specifiers retain runtime loads while declaration-level import type remains erased
+ok 4 - verbatim inline type specifiers retain runtime loads while declaration-level import type remains erased
+  ---
+  duration_ms: 4.490458
+  ...
+# Subtest: ignores generated Next ambient declarations but still checks hand-written declarations
+ok 5 - ignores generated Next ambient declarations but still checks hand-written declarations
+  ---
+  duration_ms: 2.70025
+  ...
+# Subtest: fixture contract impact includes the API, UI and integration consumers
+ok 6 - fixture contract impact includes the API, UI and integration consumers
+  ---
+  duration_ms: 45.111292
+  ...
+# Subtest: nearest tsconfig and inherited aliases resolve barrel and directory imports; boundaries respect path segments
+ok 7 - nearest tsconfig and inherited aliases resolve barrel and directory imports; boundaries respect path segments
+  ---
+  duration_ms: 17.383583
+  ...
+# Subtest: runtime cycle reports each cyclic edge with a return path and retains type edges only for impact
+ok 8 - runtime cycle reports each cyclic edge with a return path and retains type edges only for impact
+  ---
+  duration_ms: 6.888083
+  ...
+# Subtest: missing imports, computed imports, syntax errors, and malformed tsconfig report incomplete coverage
+ok 9 - missing imports, computed imports, syntax errors, and malformed tsconfig report incomplete coverage
+  ---
+  duration_ms: 4.80125
+  ...
+# Subtest: empty or out-of-project roots and invalid boundary paths are incomplete; dependencies are excluded
+ok 10 - empty or out-of-project roots and invalid boundary paths are incomplete; dependencies are excluded
+  ---
+  duration_ms: 7.421167
+  ...
+# Subtest: NodeNext package imports choose the local target for each usage mode
+ok 11 - NodeNext package imports choose the local target for each usage mode
+  ---
+  duration_ms: 3.337916
+  ...
+# Subtest: missing baseUrl-local imports are reported and installed dependencies remain external under a fallback alias
+ok 12 - missing baseUrl-local imports are reported and installed dependencies remain external under a fallback alias
+  ---
+  duration_ms: 9.365417
+  ...
+# Subtest: a declared boundary is checked even when its source is outside the generic roots
+ok 13 - a declared boundary is checked even when its source is outside the generic roots
+  ---
+  duration_ms: 12.746375
+  ...
+# Subtest: audit graph measures consumers within the declared source inventory
+ok 14 - audit graph measures consumers within the declared source inventory
+  ---
+  duration_ms: 494.276626
+  ...
+# Subtest: audit history uses the selected revision window and distinguishes unavailable comparison evidence
+ok 15 - audit history uses the selected revision window and distinguishes unavailable comparison evidence
+  ---
+  duration_ms: 102.920834
+  ...
+# Subtest: history preserves special paths, UTC boundaries, rework, rewrite and migration evidence
+ok 16 - history preserves special paths, UTC boundaries, rework, rewrite and migration evidence
+  ---
+  duration_ms: 174.863125
+  ...
+# Subtest: history identifies shallow and unavailable inputs without manufacturing clean evidence
+ok 17 - history identifies shallow and unavailable inputs without manufacturing clean evidence
+  ---
+  duration_ms: 396.867626
+  ...
+# Subtest: graph includes type-only edges in reach and reserves cycle evidence for runtime edges
+ok 18 - graph includes type-only edges in reach and reserves cycle evidence for runtime edges
+  ---
+  duration_ms: 780.404334
+  ...
+# Subtest: deleted target recovers importers and transitive consumers from prior roots with inherited aliases
+ok 19 - deleted target recovers importers and transitive consumers from prior roots with inherited aliases
+  ---
+  duration_ms: 106.226084
+  ...
+# Subtest: rename recovers an importer removed in the current worktree without executing tracked scripts
+ok 20 - rename recovers an importer removed in the current worktree without executing tracked scripts
+  ---
+  duration_ms: 53.78825
+  ...
+# Subtest: unsafe scope and symlinks never expose outside project files
+ok 21 - unsafe scope and symlinks never expose outside project files
+  ---
+  duration_ms: 33.657958
+  ...
+# Subtest: oversized selected sources are incomplete, and a new untracked path has no base consumers
+ok 22 - oversized selected sources are incomplete, and a new untracked path has no base consumers
+  ---
+  duration_ms: 50.612
+  ...
+# Subtest: all 48 policy IDs resolve to their original reference and evidence levels
+ok 23 - all 48 policy IDs resolve to their original reference and evidence levels
+  ---
+  duration_ms: 1.776791
+  ...
+# Subtest: every evidence level has a scoped provider and only designated findings claim direct enforcement
+ok 24 - every evidence level has a scoped provider and only designated findings claim direct enforcement
+  ---
+  duration_ms: 0.402666
+  ...
+# Subtest: CI passes the push arguments and preserves governance exit 0
+ok 25 - CI passes the push arguments and preserves governance exit 0
+  ---
+  duration_ms: 18.058042
+  ...
+# Subtest: CI passes the pull_request arguments and preserves governance exit 1
+ok 26 - CI passes the pull_request arguments and preserves governance exit 1
+  ---
+  duration_ms: 14.365292
+  ...
+# Subtest: CI passes the pull_request arguments and preserves governance exit 3
+ok 27 - CI passes the pull_request arguments and preserves governance exit 3
+  ---
+  duration_ms: 14.070709
+  ...
+# Subtest: a PR missing its base fails and produces an explicit unavailable result
+ok 28 - a PR missing its base fails and produces an explicit unavailable result
+  ---
+  duration_ms: 8.966541
+  ...
+# Subtest: read-only PR CI binds the base to the event and uploads the runner-temp file after failed steps
+ok 29 - read-only PR CI binds the base to the event and uploads the runner-temp file after failed steps
+  ---
+  duration_ms: 5.292916
+  ...
+# Subtest: verify surfaces schema breaks and generated drift independently of historical architecture exceptions
+ok 30 - verify surfaces schema breaks and generated drift independently of historical architecture exceptions
+  ---
+  duration_ms: 1442.575084
+  ...
+# Subtest: init preview and explicit create preserve existing config
+ok 31 - init preview and explicit create preserve existing config
+  ---
+  duration_ms: 1075.549625
+  ...
+# Subtest: saved verification becomes stale when untracked inputs change
+ok 32 - saved verification becomes stale when untracked inputs change
+  ---
+  duration_ms: 824.185042
+  ...
+# Subtest: failure, unavailable command and absent checks have distinct exits
+ok 33 - failure, unavailable command and absent checks have distinct exits
+  ---
+  duration_ms: 914.925834
+  ...
+# Subtest: baseline suppresses only known edges and shrink cannot grow it
+ok 34 - baseline suppresses only known edges and shrink cannot grow it
+  ---
+  duration_ms: 1533.22475
+  ...
+# Subtest: impact includes unstaged, untracked and transitive consumers
+ok 35 - impact includes unstaged, untracked and transitive consumers
+  ---
+  duration_ms: 243.326417
+  ...
+# Subtest: verify of a changed check script against the base requires policy review
+ok 36 - verify of a changed check script against the base requires policy review
+  ---
+  duration_ms: 288.571959
+  ...
+# Subtest: a saved failed run remains failed and changed stage invalidates evidence
+ok 37 - a saved failed run remains failed and changed stage invalidates evidence
+  ---
+  duration_ms: 912.560292
+  ...
+# Subtest: non-Git verification fingerprints file edits
+ok 38 - non-Git verification fingerprints file edits
+  ---
+  duration_ms: 700.779626
+  ...
+# Subtest: timeout is a tool error and verification cannot pass on changed source
+ok 39 - timeout is a tool error and verification cannot pass on changed source
+  ---
+  duration_ms: 1773.005792
+  ...
+# Subtest: freshness includes ignored sources and baseline/config declared as inputs
+ok 40 - freshness includes ignored sources and baseline/config declared as inputs
+  ---
+  duration_ms: 1159.544042
+  ...
+# Subtest: new whole-file type suppression identified against the trusted base
+ok 41 - new whole-file type suppression identified against the trusted base
+  ---
+  duration_ms: 244.727875
+  ...
+# Subtest: ignored framework build declarations can appear while explicitly tracked ones remain inputs
+ok 42 - ignored framework build declarations can appear while explicitly tracked ones remain inputs
+  ---
+  duration_ms: 462.713917
+  ...
+# Subtest: reads YAML and identifies a removed operation while allowing an added operation
+ok 43 - reads YAML and identifies a removed operation while allowing an added operation
+  ---
+  duration_ms: 9.219958
+  ...
+# Subtest: compares input and output in opposite directions, including nested arrays and refs
+ok 44 - compares input and output in opposite directions, including nested arrays and refs
+  ---
+  duration_ms: 15.886875
+  ...
+# Subtest: allows input enum widening and output enum narrowing and flags the reverse
+ok 45 - allows input enum widening and output enum narrowing and flags the reverse
+  ---
+  duration_ms: 7.593208
+  ...
+# Subtest: resolves path-level parameter overrides and checks required input and response content
+ok 46 - resolves path-level parameter overrides and checks required input and response content
+  ---
+  duration_ms: 3.390042
+  ...
+# Subtest: checks recursive schema definitions once per traversal without hiding a child change
+ok 47 - checks recursive schema definitions once per traversal without hiding a child change
+  ---
+  duration_ms: 5.004875
+  ...
+# Subtest: rejects missing, invalid and ineffective schema inputs
+ok 48 - rejects missing, invalid and ineffective schema inputs
+  ---
+  duration_ms: 35.202459
+  ...
+# Subtest: regenerates from source and finds drift even with no Git repository
+ok 49 - regenerates from source and finds drift even with no Git repository
+  ---
+  duration_ms: 57.662833
+  ...
+# Subtest: never accepts successful no-op commands, failed commands, invalid paths or missing outputs
+ok 50 - never accepts successful no-op commands, failed commands, invalid paths or missing outputs
+  ---
+  duration_ms: 66.702917
+  ...
+# Subtest: records the exact unsupported assertions on reachable schemas as unverified
+ok 51 - records the exact unsupported assertions on reachable schemas as unverified
+  ---
+  duration_ms: 14.70325
+  ...
+# Subtest: reports renamed public operation IDs and required input visibility changes
+ok 52 - reports renamed public operation IDs and required input visibility changes
+  ---
+  duration_ms: 1.241666
+  ...
+# Subtest: pairs equivalent path templates and compares renamed path parameter schemas
+ok 53 - pairs equivalent path templates and compares renamed path parameter schemas
+  ---
+  duration_ms: 7.120917
+  ...
+# Subtest: rejects missing, stray and duplicate-template path parameter declarations
+ok 54 - rejects missing, stray and duplicate-template path parameter declarations
+  ---
+  duration_ms: 24.379084
+  ...
+# Subtest: uses OpenAPI 3.0 nullable and JSON Schema 3.1 type unions according to the document version
+ok 55 - uses OpenAPI 3.0 nullable and JSON Schema 3.1 type unions according to the document version
+  ---
+  duration_ms: 24.590625
+  ...
+# Subtest: changed reference names and escaped JSON Pointer keys still compare their effective schemas
+ok 56 - changed reference names and escaped JSON Pointer keys still compare their effective schemas
+  ---
+  duration_ms: 2.847458
+  ...
+# Subtest: marks composed schemas for review without inventing a type break from ignored branches
+ok 57 - marks composed schemas for review without inventing a type break from ignored branches
+  ---
+  duration_ms: 4.217625
+  ...
+# (node:3568) ExperimentalWarning: glob is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: reads a mixed single-manifest app without inferring a UI vendor or a database
+ok 58 - reads a mixed single-manifest app without inferring a UI vendor or a database
+  ---
+  duration_ms: 15.770458
+  ...
+# Subtest: workspace membership sets package context and excludes samples, undeclared packages and nested fixtures
+ok 59 - workspace membership sets package context and excludes samples, undeclared packages and nested fixtures
+  ---
+  duration_ms: 13.800542
+  ...
+# Subtest: unknown or conflicting package manager evidence cannot yield runnable checks
+ok 60 - unknown or conflicting package manager evidence cannot yield runnable checks
+  ---
+  duration_ms: 1.06975
+  ...
+# Subtest: omits placeholders, recursive scripts, indirect toolkit calls and lifecycle hooks from suggestions
+ok 61 - omits placeholders, recursive scripts, indirect toolkit calls and lifecycle hooks from suggestions
+  ---
+  duration_ms: 0.681375
+  ...
+# Subtest: reports concrete migration, protocol, auth and dependency evidence without guessing policy
+ok 62 - reports concrete migration, protocol, auth and dependency evidence without guessing policy
+  ---
+  duration_ms: 1.427041
+  ...
+# Subtest: explicit workspaces can keep distinct framework declarations while unrelated fixture trees remain invisible
+ok 63 - explicit workspaces can keep distinct framework declarations while unrelated fixture trees remain invisible
+  ---
+  duration_ms: 1.18875
+  ...
+# Subtest: empty projects explain the search scope and suggest a valid disabled architecture check
+ok 64 - empty projects explain the search scope and suggest a valid disabled architecture check
+  ---
+  duration_ms: 0.272584
+  ...
+# Subtest: a member lock cannot select a manager for the root or its sibling
+ok 65 - a member lock cannot select a manager for the root or its sibling
+  ---
+  duration_ms: 0.763583
+  ...
+# Subtest: CI and skill evidence remains visible in a repository without a package manifest
+ok 66 - CI and skill evidence remains visible in a repository without a package manifest
+  ---
+  duration_ms: 0.654791
+  ...
+# Subtest: workspace Next and Nest inference uses app-specific source roots, including React-only frontend apps
+ok 67 - workspace Next and Nest inference uses app-specific source roots, including React-only frontend apps
+  ---
+  duration_ms: 3.009292
+  ...
+# Subtest: package-scoped checks exclude broken script references and indirect recursion with manager flags
+ok 68 - package-scoped checks exclude broken script references and indirect recursion with manager flags
+  ---
+  duration_ms: 2.752416
+  ...
+# Subtest: bundled skills preview, install and reactivation use the same three package resources
+ok 69 - bundled skills preview, install and reactivation use the same three package resources
+  ---
+  duration_ms: 868.611292
+  ...
+# Subtest: one local conflict preserves every existing skill and creates no other links
+ok 70 - one local conflict preserves every existing skill and creates no other links
+  ---
+  duration_ms: 219.705292
+  ...
+# Subtest: dangling foreign links and out-of-project skill directories are preserved
+ok 71 - dangling foreign links and out-of-project skill directories are preserved
+  ---
+  duration_ms: 528.836875
+  ...
+# Subtest: activation survives a workspace package store upgrade and removal of the previous version
+ok 72 - activation survives a workspace package store upgrade and removal of the previous version
+  ---
+  duration_ms: 444.181
+  ...
+# Subtest: graph discovery with no architecture rules provides no passing quick check
+ok 73 - graph discovery with no architecture rules provides no passing quick check
+  ---
+  duration_ms: 16.029625
+  ...
+# Subtest: doctor validates generator inputs, expected outputs, workdir and executable without running them
+ok 74 - doctor validates generator inputs, expected outputs, workdir and executable without running them
+  ---
+  duration_ms: 2.524417
+  ...
+# Subtest: interrupting a command stops the queue and restores original process signal listeners
+ok 75 - interrupting a command stops the queue and restores original process signal listeners
+  ---
+  duration_ms: 26.92
+  ...
+1..75
+# tests 75
+# suites 0
+# pass 75
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10177.752588
+
+> nestjs-nextjs-ai-toolkit@0.3.0 test:release
+> node scripts/release-smoke.mjs --tarball /release/nestjs-nextjs-ai-toolkit-0.3.0.tgz
+
+Installing nestjs-nextjs-ai-toolkit-0.3.0.tgz into an empty consumer
+Installed and reinstalled CLI, three project skills, references, workflow and 48 catalog rules verified
+Installing the separate fixture from its lockfile
+  detect => PASS (0)
+  init --dry-run => PASS (0)
+  init --write => PASS (0)
+  doctor => PASS (0)
+  check => PASS (0)
+  Installed CI workflow shell (simulated PR) => PASS (0)
+  impact --base HEAD => PASS (0)
+  verify --base HEAD --save => PASS (0)
+  verify --base HEAD --fresh => PASS (0)
+  verify --base HEAD --fresh => UNVERIFIED (3)
+  check => FAIL (1)
+  Installed CI workflow shell (simulated PR) => FAIL (1)
+  baseline show => PASS (0)
+  baseline create => PASS (0)
+  check => PASS (0)
+  baseline shrink => PASS (0)
+  check => FAIL (1)
+  baseline shrink => PASS (0)
+  check => FAIL (1)
+  check => PASS (0)
+  doctor => ERROR (2)
+  verify => UNVERIFIED (3)
+Release smoke passed. Removed temporary consumer, fixture and dependencies.

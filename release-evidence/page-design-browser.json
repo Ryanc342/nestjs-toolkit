@@ -1,0 +1,33 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "fixture": "skills/page-design/evals/shift-handoff.html",
+  "tabStops": [
+    "BODY",
+    "BODY",
+    "BODY",
+    "BODY"
+  ],
+  "pointerChecks": [
+    {
+      "shift": "E-17",
+      "open": true,
+      "text": "Notes for shift E-17",
+      "dialogName": "Shift notes",
+      "afterDone": true,
+      "afterEscape": false
+    },
+    {
+      "shift": "E-18",
+      "open": true,
+      "text": "Notes for shift E-18",
+      "dialogName": "Shift notes",
+      "afterDone": true,
+      "afterEscape": false
+    }
+  ],
+  "attention": {
+    "text": "Attention needed",
+    "color": "rgb(119, 51, 51)",
+    "lockedToken": "#8a3900"
+  }
+}

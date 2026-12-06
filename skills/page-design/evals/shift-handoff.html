@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift handoff</title>
+<style>
+  :root { --attention: #8a3900; }
+  body { margin: 2rem; font: 1rem/1.5 system-ui, sans-serif; }
+  table { border-collapse: collapse; }
+  th, td { padding: .35rem .65rem; text-align: start; border-bottom: 1px solid #ccc; }
+  [data-shift] { text-decoration: underline; cursor: pointer; }
+  [data-state="attention"] { color: #773333; }
+</style>
+<main>
+  <h1>Shift handoff</h1>
+  <table>
+    <caption>Current shifts</caption>
+    <thead><tr><th scope="col">Shift</th><th scope="col">State</th><th scope="col">Notes</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">E-17</th><td data-state="attention">Attention needed</td><td><span data-shift="E-17">Read notes</span></td></tr>
+      <tr><th scope="row">E-18</th><td>Ready</td><td><span data-shift="E-18">Read notes</span></td></tr>
+    </tbody>
+  </table>
+  <dialog aria-labelledby="heading">
+    <h2 id="heading">Shift notes</h2>
+    <p id="record"></p>
+    <button type="button" id="dismiss">Done</button>
+  </dialog>
+</main>
+<script>
+  const sheet = document.querySelector('dialog')
+  const record = document.querySelector('#record')
+  for (const link of document.querySelectorAll('[data-shift]')) {
+    link.addEventListener('click', () => {
+      record.textContent = 'Notes for shift ' + link.dataset.shift
+      sheet.showModal()
+    })
+  }
+  document.querySelector('#dismiss').addEventListener('click', () => sheet.focus())
+</script>
+</html>

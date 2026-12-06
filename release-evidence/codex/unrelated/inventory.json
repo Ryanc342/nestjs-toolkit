@@ -1,0 +1,18 @@
+{
+  "repo_skills": [
+    "codebase-audit",
+    "fullstack-governance",
+    "nestjs",
+    "nestjs-auth",
+    "nestjs-data",
+    "nestjs-feature",
+    "nestjs-production",
+    "nestjs-testing",
+    "page-design",
+    "shadcn",
+    "vercel-react-best-practices"
+  ],
+  "superpowers_enabled": true,
+  "next_package_docs": true,
+  "discovery_errors": []
+}

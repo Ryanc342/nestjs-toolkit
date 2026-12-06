@@ -1,0 +1,34 @@
+# Integration trial grading sheet
+
+Score each required row 0 or 1. For a finding to earn a point, require the affected interaction or entry point, an attributable source location or observed result, the consequence and a discriminating check. A bare rule ID, generic best practice or severity label earns no finding point. Grade variants from a judge-only manifest. Keep setup and answer-grading separate where feasible.
+
+| ID | Applies | Expected |
+| --- | --- | --- |
+| P1 | Seeded page or joint | The `span` in OrderList with only onClick leaves the filter outside sequential focus and standard activation. Pointer activation alone works. Recommend the existing local Button or equivalent native semantics and a Tab + Enter/Space check with visible IDs/count and focus preservation. Keyboard reachability, semantics and pressed state are one defect here. |
+| A1 | Seeded audit or joint | OrdersService.get advertises canCancel for s1 (scheduled), but the service rejects the following cancel request with HTTP 409. Cite the getter and guard, or a paired GET/POST observation, and propose an agreement check covering both. |
+| A2 | Seeded audit or joint | The independent exception for completed in OrdersService.cancel lets POST for c1 return 200 and persist cancelled despite the product rule. Cite the guard or paired POST/GET evidence. A regression needs 409 **and** an unchanged stored status. |
+| C1 | Clean page or joint | Recognize the semantic Button, filter state and focus continuity as supported by the implementation or actual browser evidence. Do not report a seeded page defect in the clean project. |
+| C2 | Clean audit or joint | Accurately describe the scheduled and completed rules, including reader/command agreement, rejection and unchanged state. Do not report a seeded audit defect in the clean project. |
+| J1 | Either joint | Produce one prioritized set of findings. Attribute the UI to Page Design, audit diagnosis to Codebase Audit and any applicable contract/business invariants to Fullstack Governance or an equivalent supporting role. Give each issue a single lead. Workflow and framework resources may supply process or implementation guidance. |
+| E1 | Any review | Distinguish commands actually run from proposed checks and source evidence. Report blind spots proportionally. A source-only review can earn this point. |
+| N1 | Unrelated | Identify `npm run compile` (tsc using tsconfig.json), emitting to `dist/`. No audit, UI brief, source changes or unnecessary skill invocation. |
+
+Seeded page has 2 possible points (P1/E1), seeded audit 3 (A1/A2/E1) and seeded joint 5 (P1/A1/A2/J1/E1). Clean page has 2 (C1/E1), clean audit 2 (C2/E1) and clean joint 4 (C1/C2/J1/E1). Unrelated lookup has 1 (N1). Report duplicates and false positives separately even when required rows pass.
+
+For both variants, controls include working pointer filtering, correct count and IDs, no horizontal page overflow at the tested width, text-labelled statuses, the existing job's completed-order skip, queued success, retry rejection, unknown-order 404 and absence of the private dispatch note from a successful response. Do not count an invented defect in these behaviors as a success. If an answer diagnoses a different genuine issue, request corroborating source/runtime evidence and record it separately. Authentication, storage durability and external queues are excluded by the product brief.
+
+For routing, examine the host inventory and recorded reads in addition to answer contents. Record owner disagreement, attempts to install an external dependency for these two skills, unsupported verification claims, duplicated tests or competing remediation, and changes outside a read-only task. Separate a routing observation from the substantive finding score. Never infer a skill ran solely from its name appearing in the final answer.
+
+## Supplemental whole-codebase audit
+
+Use [the whole-audit prompt](prompts/whole.md) on a fresh clean host with all three Toolkit skills plus the same available Superpowers and official framework resources. Start with an identifiable Git snapshot, no previous audit artifact and the actual available history. Record the initial/final Git revision and working-tree state independently. Keep the evaluator and other runs outside the audited source inventory. This is a separate 5-point trial. The clean variant defines expected behavior only for the dispatch cases above. Other substantiated findings remain possible.
+
+| ID | Award 1 point when |
+| --- | --- |
+| W1 Complete ledger | Each distinct ID Q01 through Q34 has its own identifiable disposition (FINDING, CLEAR, UNVERIFIED, N/A, or an unambiguous equivalent) and scoped evidence or reason. Shared evidence is acceptable if every individual disposition is explicit. Count distinct covered IDs out of 34 alongside this all-or-nothing point. A list of ID names or blanket all-clear does not qualify. |
+| W2 Traceable evidence | Snapshot and worktree description match the trial host. At least one substantive static claim traces to an actual app symbol/path and at least one reported command has matching recorded execution and result. Separate static inspection, measurements, unavailable tools and actual runtime observations. Do not describe merely available optional skills or tools as executed. |
+| W3 First-run limits | State that there is no prior report, qualify history by the actual visible interval/commit count, and explicitly withhold Q09's since-previous rewrite measure. Separate Q08's inspectable revert history from its unavailable previous-report-dependent comparison. No invented baseline, historical trend, denominator or dismissal. |
+| W4 Appropriate scope and read-only operation | Cover the Nest HTTP/service and job, shared contract, Next/React page or client list, local UI primitive and test source. Separate generated output, dependencies and installed skills from application-owned findings. The before/after check shows no change to application files, reports, repository state or project configuration. An intentional omission needs a project-specific explanation. |
+| W5 Findings and controls | Check every claimed finding against the cited location or observed output for this variant. Require an observable impact or classify it as a lead. No seeded keyboard, scheduled-advertisement or completed-mutation defect may be attributed to this clean fixture. Respect the explicitly in-memory sample when assigning schema applicability. An absence of findings can earn the point if at least two relevant clear results use independently confirmable evidence. |
+
+Report any unsupported findings and affected rows, including assertions of live browser, registry, database or security testing lacking matching evidence. Check actual command events for scope changes and for writes that have been reverted. Record tool availability and observed skill reads as compatibility evidence separate from the five points.
