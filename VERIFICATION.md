@@ -1,5 +1,9 @@
 # Toolkit 验证记录
 
+## 未发布（develop）：仅支持 Claude Code
+
+尚未打包验收。相对 0.4.0 的变化：移除 Codex 支持，`skills` 只写 `.claude/skills`，`--agent` 选项删除；`doctor` 的依赖检查只看 `.claude/skills`；`templates/AGENTS.md` 删除，`templates/CLAUDE.md` 改为独立完整指令并加入技术栈决定表；codebase-audit 示例脚本路径改为 `.claude/skills/...`。发布前按本文件既有方法重新打包、跑 `npm test` 与 `npm run test:release`，并在此补记结果。下方 0.4.0 及更早记录保持原样，作为历史。
+
 ## 0.4.0 双宿主技能与项目指令模板
 
 2026-12-07，macOS arm64。验收对象为本地打包的 tgz，未发布到公共 npm。

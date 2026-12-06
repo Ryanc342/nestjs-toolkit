@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { inside } from "./policy.js";
+import { SKILLS_DIR } from "./skills.js";
 import type { Result } from "./verify.js";
 
 export const DEPENDENCIES = "governance.dependencies.yaml";
@@ -67,13 +68,11 @@ export function dependencyResults(root: string): Result[] {
     if (typeof s.required === "string")
       results.push({ id, status: "N/A", detail: "Required when " + s.required });
     else if (s.required) {
-      const missing = [".agents", ".claude"]
-        .map((dir) => dir + "/skills/" + s.name + "/SKILL.md")
-        .filter((rel) => !existsSync(path.join(root, rel)));
+      const rel = SKILLS_DIR + "/" + s.name + "/SKILL.md";
       results.push(
-        missing.length
-          ? { id, status: "UNVERIFIED", detail: "Missing: " + missing.join(", ") }
-          : { id, status: "PASS" },
+        existsSync(path.join(root, rel))
+          ? { id, status: "PASS" }
+          : { id, status: "UNVERIFIED", detail: "Missing: " + rel },
       );
     }
   }

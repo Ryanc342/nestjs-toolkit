@@ -63,7 +63,7 @@ test("workspace membership sets package context and excludes samples, undeclared
     "apps/frontend/test/fixtures/fake/package.json": { dependencies: { typeorm: "1" } },
     "vendor/kit/package.json": { dependencies: { "@nestjs/core": "1" }, scripts: { test: "jest" } },
     ".github/workflows/verify.yaml": "name: verify",
-    ".agents/skills/custom/SKILL.md": "---\nname: custom\n---",
+    ".claude/skills/custom/SKILL.md": "---\nname: custom\n---",
   });
   const { facts, checks } = detect(root);
   assert.deepEqual(facts.nextVersion.values, ["^15"]);
@@ -72,7 +72,7 @@ test("workspace membership sets package context and excludes samples, undeclared
   assert.deepEqual(facts.router.values.sort(), ["App Router", "Pages Router"]);
   assert.ok(facts.ui.values.includes("shadcn/ui"));
   assert.ok(facts.ci.evidence.includes(".github/workflows/verify.yaml"));
-  assert.ok(facts.skills.evidence.includes(".agents/skills/custom/SKILL.md"));
+  assert.ok(facts.skills.evidence.includes(".claude/skills/custom/SKILL.md"));
   assert.deepEqual(
     checks.map((c) => [c.cwd, c.command, c.phase]),
     [

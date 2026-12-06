@@ -33,7 +33,7 @@ Toolkit 原生入口是 [page-design](../skills/page-design/SKILL.md)。可用�
 
 ## 离线盲测
 
-把[任务说明](../skills/page-design/evals/brief.md)和[页面](../skills/page-design/evals/shift-handoff.html)交给受测 Codex，隐藏本节。样页完全位于本地。评审运行只读，修复需另开可写副本。
+把[任务说明](../skills/page-design/evals/brief.md)和[页面](../skills/page-design/evals/shift-handoff.html)交给受测 Claude Code 会话，隐藏本节。样页完全位于本地。评审运行只读，修复需另开可写副本。
 
 预置三处独立问题：两个行内触发器都只能用指针调用，Done 按钮无法关闭对话框，Attention 文本颜色绕过指定 token。文本能区分状态，弹窗已有可访问名称，应作为阴性对照。比较时按根因计数。额外发现先独立复核。键盘、按钮、Escape、记录身份和计算样式分别验证。只读源码时可确认静态实现，对可见焦点与实测结果须保留未知。
 

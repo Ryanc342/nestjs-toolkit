@@ -42,16 +42,15 @@ test("doctor without manifest is unchanged", (t) => {
   assert.equal(r.code, 0);
   assert.equal(r.json.results.filter((x) => x.id.startsWith("dependenc")).length, 0);
 });
-test("required skill present in both directories passes", (t) => {
+test("required skill present in .claude/skills passes", (t) => {
   const { manifest, skill, run } = setup(t);
   manifest(entry("true"));
-  skill(".agents", "nestjs");
   skill(".claude", "nestjs");
   const r = run("doctor");
   assert.equal(r.code, 0);
   assert.equal(r.json.results.find((x) => x.id === "dependency:nestjs").status, "PASS");
 });
-test("required skill missing from .claude is UNVERIFIED with exit 3", (t) => {
+test("required skill missing from .claude is UNVERIFIED with exit 3 even if .agents has it", (t) => {
   const { manifest, skill, run } = setup(t);
   manifest(entry("true"));
   skill(".agents", "nestjs");
@@ -108,7 +107,6 @@ test("skill directory symlinked outside the project passes; dangling link is UNV
   t.after(() => rmSync(outside, { recursive: true, force: true }));
   writeFileSync(path.join(outside, "SKILL.md"), "# s\n");
   manifest(entry("true"));
-  skill(".agents", "nestjs");
   mkdirSync(path.join(dir, ".claude", "skills"), { recursive: true });
   symlinkSync(outside, path.join(dir, ".claude", "skills", "nestjs"), "dir");
   let r = run("doctor");

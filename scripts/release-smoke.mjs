@@ -67,7 +67,6 @@ function validateContents(consumer) {
     "docs/CI.md",
     "docs/COVERAGE.md",
     "templates/governance-ci.yml",
-    "templates/AGENTS.md",
     "templates/CLAUDE.md",
     "templates/governance.dependencies.yaml",
     "skills/fullstack-governance/SKILL.md",
@@ -79,6 +78,7 @@ function validateContents(consumer) {
   ]) {
     assert.ok(read(file).trim(), "Empty packaged file: " + file);
   }
+  assert.equal(existsSync(join(pkg, "templates", "AGENTS.md")), false, "Codex template must not ship");
   const { rules } = JSON.parse(read("policies/catalog.json"));
   const referenceNames = {
     ARC: "architecture",
@@ -113,11 +113,12 @@ function smoke(tarball, temp) {
   const executable = join(consumer, "node_modules", ".bin", "governance");
   assert.equal(command(executable, ["--version"], consumer).trim(), version);
   const activate = (...args) => JSON.parse(command(executable, ["skills", "--json", ...args], consumer));
-  const states = (state) => Array(6).fill(state);
+  const states = (state) => Array(3).fill(state);
   assert.deepEqual(activate().skills.map(s => s.state), states("available"));
   assert.equal(existsSync(join(consumer, ".agents")), false);
   assert.equal(existsSync(join(consumer, ".claude")), false);
   assert.deepEqual(activate("--write").skills.map(s => s.state), states("active"));
+  assert.equal(existsSync(join(consumer, ".agents")), false);
   command("npm", ["ci", "--include=dev", "--no-audit", "--no-fund"], consumer);
   for (const entry of activate().skills) {
     assert.equal(entry.state, "active");
@@ -125,7 +126,7 @@ function smoke(tarball, temp) {
     assert.equal(realpathSync(join(consumer, entry.path)), realpathSync(canonical));
     assert.ok(readFileSync(join(consumer, entry.path, "SKILL.md"), "utf8").includes("name: " + entry.name));
   }
-  console.log("Installed and reinstalled CLI, three project skills for Codex and Claude Code, references, workflow and 48 catalog rules verified");
+  console.log("Installed and reinstalled CLI, three Claude Code project skills, references, workflow and 48 catalog rules verified");
 
   const ignore = new Set([".git", "node_modules", "dist", ".next", ".governance", "next-env.d.ts"]);
   cpSync(join(repo, "evals", "fixture"), fixture, {

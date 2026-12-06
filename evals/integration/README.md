@@ -1,4 +1,4 @@
-# Codex skill integration evaluation
+# Claude Code skill integration evaluation
 
 This evaluator exercises the installed Page Design, Codebase Audit and Fullstack Governance skills on an order-dispatch task. Use the [existing locked fixture](../fixture/README.md) as the runtime base. The [overlay](overlay/PRODUCT.md) adds a Next.js App Router page, a React filter and a project-local shadcn-style Button alongside the existing Badge. The API is real NestJS with synthetic in-memory records. The sample tests interaction and cancellation decisions. It does not represent a production deployment.
 
@@ -15,7 +15,7 @@ node prepare.mjs clean  /path/to/trials/candidate-2
 
 Each generated directory contains only project code and the product brief. Use a fresh copy for each model run. Install the same release archive and activate its three project skills as described in the Toolkit README. Use the same version of Superpowers and the same available framework resources across runs. Record discovered names, source/version and any missing resources before launching. Relevant resources include NestJS, Vercel React Best Practices, local Next.js versioned docs and shadcn/ui. The fixture uses local primitives. No registry or preset import is necessary.
 
-Give Codex only the generated project as its working directory. Keep the evaluator, rubric, prior answers and oracle outside its search path. If an install places the Toolkit's evals under node_modules, exclude evaluation directories from the agent task and inspect its recorded file access before grading. For stronger blinding, install the skills from the package in a setup directory and copy only the skills into the candidate project. Record this choice. Make a new Codex session for each task. Allow any supported local checks while preserving the read-only source review requirement. File writes from an ordinary build are expected.
+Give Claude Code only the generated project as its working directory. Keep the evaluator, rubric, prior answers and oracle outside its search path. If an install places the Toolkit's evals under node_modules, exclude evaluation directories from the agent task and inspect its recorded file access before grading. For stronger blinding, install the skills from the package in a setup directory and copy only the skills into the candidate project. Record this choice. Make a new Claude Code session for each task. Allow any supported local checks while preserving the read-only source review requirement. File writes from an ordinary build are expected.
 
 ## Trial tasks
 
@@ -57,4 +57,4 @@ On macOS arm64 with Node 26.4.0, Next.js 16.5.0, Playwright Core 1.60.0 and Goog
 
 ## Supplemental whole-codebase trial
 
-Run [the first whole-codebase audit](prompts/whole.md) in a separate clean candidate containing all three Toolkit skills and the framework resources. Record the actual initial revision and lack of earlier audit reports, save the read-only Codex answer and command trace, and score its 34 item dispositions, provenance, history limits, scope and findings using the [supplemental rubric](rubric.md#supplemental-whole-codebase-audit).
+Run [the first whole-codebase audit](prompts/whole.md) in a separate clean candidate containing all three Toolkit skills and the framework resources. Record the actual initial revision and lack of earlier audit reports, save the read-only Claude Code answer and command trace, and score its 34 item dispositions, provenance, history limits, scope and findings using the [supplemental rubric](rubric.md#supplemental-whole-codebase-audit).

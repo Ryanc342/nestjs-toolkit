@@ -32,7 +32,7 @@ const excluded = new Set([
   "playwright-report",
   "test-results",
 ]);
-const visibleDotDirs = new Set([".github", ".agents", ".claude", ".codex", ".circleci"]);
+const visibleDotDirs = new Set([".github", ".claude", ".circleci"]);
 const managers: Record<string, string> = {
   "package-lock.json": "npm",
   "npm-shrinkwrap.json": "npm",

@@ -13,8 +13,8 @@ Exclude dependency directories, framework-build output, generated files and cach
 Create a temporary JSON array of repository-relative paths outside the audited tree for each relevant scope. Both scripts emit JSON to stdout and use the caller's current directory as the project root. Invoke the script at the path of this loaded skill. For a standard project install the commands look like this:
 
 ```sh
-node .agents/skills/codebase-audit/scripts/history.mjs --scope "$history_scope" --since 2025-12-07 --previous 2026-11-01 --migration-root packages/db/migrations
-node .agents/skills/codebase-audit/scripts/graph.mjs --scope "$graph_scope"
+node .claude/skills/codebase-audit/scripts/history.mjs --scope "$history_scope" --since 2025-12-07 --previous 2026-11-01 --migration-root packages/db/migrations
+node .claude/skills/codebase-audit/scripts/graph.mjs --scope "$graph_scope"
 ```
 
 The dates and migration root illustrate the argument shape. Use the project dates and paths. An inventory is a JSON file such as `["apps/api/src/orders.ts","packages/contracts/order.ts"]`. Pass graph source files individually and include isolated JS/TS/JSX/TSX files. For history, pass owned code paths and relevant historical names or deletions, including migration files where applicable. Explain any omissions. Keep docs, lock and migration-only changes separate when calculating code-rework figures; use a migration-inclusive inventory for Q31. Never pass credentials as inputs.
