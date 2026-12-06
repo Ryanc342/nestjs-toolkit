@@ -2,7 +2,9 @@
   "name": "app",
   "private": true,
   "packageManager": "pnpm@12.15.0",
-  "engines": { "node": ">=22.13.0" },
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
@@ -14,7 +16,8 @@
     "infra:down": "docker compose down",
     "db:migrate": "pnpm --filter api db:migrate",
     "db:deploy": "pnpm --filter api db:deploy",
-    "db:studio": "pnpm --filter api db:studio"
+    "db:studio": "pnpm --filter api db:studio",
+    "skills:install": "npx -y skills@1.10.1 add prisma/skills -s prisma-cli -s prisma-client-api -a claude-code --copy -y && npx -y skills@1.10.1 add better-auth/skills -s better-auth-best-practices -s better-auth-security-best-practices -a claude-code --copy -y && npx -y skills@1.10.1 add shadcn-ui/ui -s shadcn -a claude-code --copy -y && npx -y @nestjs/skills@0.1.4 add nestjs nestjs-feature nestjs-testing nestjs-production --agent claude"
   },
   "devDependencies": {
     "turbo": "2.11.14"

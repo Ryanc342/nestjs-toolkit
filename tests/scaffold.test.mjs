@@ -92,3 +92,16 @@ test("scaffold CLAUDE.md shares every section after the stack with the template"
   assert.equal(differs(template, project), false);
   assert.equal(read(scaffold + "governance.dependencies.yaml"), read("templates/governance.dependencies.yaml"));
 });
+
+test("skills:install writes only Claude Code skills and skips stack-conflicting NestJS skills", () => {
+  const script = JSON.parse(read(scaffold + "package.json")).scripts["skills:install"];
+  const steps = script.split(" && ");
+  for (const step of steps.filter((s) => s.startsWith("npx -y skills@")))
+    assert.match(step, /-a claude-code --copy -y$/, step);
+  assert.match(script, /@nestjs\/skills@[\d.]+ add .* --agent claude$/);
+  assert.doesNotMatch(script, /nestjs-auth|nestjs-data|skills@latest| install /);
+  const manifest = parse(read(scaffold + "governance.dependencies.yaml"));
+  const installed = new Set(script.match(/(?<=-s |add )[a-z][a-z-]+/g));
+  for (const skill of manifest.skills.filter((s) => s.required === true && s.name !== "nestjs"))
+    assert.ok(installed.has(skill.name), "skills:install does not install " + skill.name);
+});
