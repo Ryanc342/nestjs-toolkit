@@ -1,0 +1,33 @@
+# governance CLI 配置（nestjs-nextjs-ai-toolkit）。命令与 CI 保持一致。
+version: 1
+architecture:
+  roots: [apps/api/src, apps/web/src]
+  cycles: true
+  boundaries:
+    # Web 只能通过 HTTP（/api）访问后端，不能导入后端源码。
+    - from: apps/web/src
+      forbid: apps/api/src
+    # 生成的 Prisma 客户端只在后端使用。
+    - from: apps/web/src
+      forbid: apps/api/src/generated
+checks:
+  - id: lint
+    cwd: .
+    command: [pnpm, run, lint]
+    phase: quick
+  - id: typecheck
+    cwd: .
+    command: [pnpm, run, typecheck]
+    phase: quick
+  - id: test
+    cwd: .
+    command: [pnpm, run, test]
+    phase: full
+  - id: test-e2e
+    cwd: .
+    command: [pnpm, run, test:e2e]
+    phase: full
+  - id: build
+    cwd: .
+    command: [pnpm, run, build]
+    phase: full

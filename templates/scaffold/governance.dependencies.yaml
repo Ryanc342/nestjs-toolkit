@@ -1,0 +1,37 @@
+version: 1
+workflow: # recorded only, not checked
+  - { name: superpowers, source: "claude-plugins-official/superpowers", version: "7.0.2" }
+skills:
+  - name: nestjs
+    source: "npm:@nestjs/skills" # npm:<pkg> or github:<owner>/<repo>/<path>
+    version: "<pin>" # npm version or Git commit SHA
+    required: true # true | false | ui-task | audit-task | relevant-task
+  - name: shadcn
+    source: "github:shadcn-ui/ui/skills/shadcn"
+    version: "<pin>"
+    required: true
+  - name: vercel-react-best-practices
+    source: "github:vercel-labs/agent-skills/skills/react-best-practices"
+    version: "<pin>"
+    required: relevant-task
+  - name: vercel-composition-patterns
+    source: "github:vercel-labs/agent-skills/skills/composition-patterns"
+    version: "<pin>"
+    required: relevant-task
+  # 以下 Prisma 与 better-auth 官方技能的版本为 2026-12-07 查到的提交；更新时重新固定。
+  - name: prisma-cli
+    source: "github:prisma/skills/prisma-cli"
+    version: "8bc720f16102b3acce16e789c027f19b26492e87"
+    required: true
+  - name: prisma-client-api
+    source: "github:prisma/skills/prisma-client-api"
+    version: "8bc720f16102b3acce16e789c027f19b26492e87"
+    required: true
+  - name: better-auth-best-practices
+    source: "github:better-auth/skills/better-auth/best-practices"
+    version: "20c9e88a5c007461a703f1c213572b073196113e"
+    required: true
+  - name: better-auth-security-best-practices
+    source: "github:better-auth/skills/security"
+    version: "20c9e88a5c007461a703f1c213572b073196113e"
+    required: relevant-task
