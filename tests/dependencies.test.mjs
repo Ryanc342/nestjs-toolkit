@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -101,4 +101,22 @@ test("init preview carries the manifest template only when absent", (t) => {
   );
   manifest(entry("true"));
   assert.equal(run("init").json.dependenciesTemplate, undefined);
+});
+test("skill directory symlinked outside the project passes; dangling link is UNVERIFIED", (t) => {
+  const { dir, manifest, skill, run } = setup(t);
+  const outside = mkdtempSync(path.join(tmpdir(), "toolkit-deps-outside-"));
+  t.after(() => rmSync(outside, { recursive: true, force: true }));
+  writeFileSync(path.join(outside, "SKILL.md"), "# s\n");
+  manifest(entry("true"));
+  skill(".agents", "nestjs");
+  mkdirSync(path.join(dir, ".claude", "skills"), { recursive: true });
+  symlinkSync(outside, path.join(dir, ".claude", "skills", "nestjs"), "dir");
+  let r = run("doctor");
+  assert.equal(r.code, 0);
+  assert.equal(r.json.results.find((x) => x.id === "dependency:nestjs").status, "PASS");
+  rmSync(path.join(dir, ".claude", "skills", "nestjs"));
+  symlinkSync(path.join(outside, "missing"), path.join(dir, ".claude", "skills", "nestjs"), "dir");
+  r = run("doctor");
+  assert.equal(r.code, 3);
+  assert.equal(r.json.results.find((x) => x.id === "dependency:nestjs").status, "UNVERIFIED");
 });

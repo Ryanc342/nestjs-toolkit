@@ -329,3 +329,17 @@ test("marks composed schemas for review without inventing a type break from igno
   assert.ok(result.limitations.some((issue) => /oneOf/.test(issue)));
   assert.deepEqual(result.findings, []);
 });
+
+test("servers and security: empty or identical are not flagged, changes are", (t) => {
+  const root = fixture(t);
+  const withTop = (extra) => ({ ...orders(string, string), ...extra });
+  assert.deepEqual(compare(root, withTop({ servers: [] }), withTop({ servers: [] })).limitations, []);
+  assert.deepEqual(compare(root, withTop({ security: [] }), withTop({})).limitations, []);
+  const same = { servers: [{ url: "https://a.example" }], security: [{ bearer: [] }] };
+  assert.deepEqual(compare(root, withTop(same), withTop(same)).limitations, []);
+  const changed = compare(root, withTop(same), withTop({ servers: [{ url: "https://b.example" }], security: [{ bearer: [] }] }));
+  assert.equal(changed.limitations.length, 1);
+  assert.match(changed.limitations[0], /document\.servers requires separate review/);
+  const added = compare(root, withTop({}), withTop({ security: [{ bearer: [] }] }));
+  assert.match(added.limitations[0], /document\.security requires separate review/);
+});

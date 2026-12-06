@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { inside } from "./policy.js";
@@ -68,7 +69,7 @@ export function dependencyResults(root: string): Result[] {
     else if (s.required) {
       const missing = [".agents", ".claude"]
         .map((dir) => dir + "/skills/" + s.name + "/SKILL.md")
-        .filter((rel) => !existsSync(inside(root, rel)));
+        .filter((rel) => !existsSync(path.join(root, rel)));
       results.push(
         missing.length
           ? { id, status: "UNVERIFIED", detail: "Missing: " + missing.join(", ") }

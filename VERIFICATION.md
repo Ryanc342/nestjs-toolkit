@@ -6,14 +6,16 @@
 
 | 项目 | 结果 |
 | --- | --- |
-| 安装包 SHA-256 | `e9b256a21933e56df71c215b8014e27436a1b0c01b9443ca44ce079933b5dd19`（nestjs-nextjs-ai-toolkit-0.4.0.tgz） |
-| 源码测试 | `npm test` 89/89 通过。 |
+| 安装包 SHA-256 | `39131bc60f7afde30660d961599ab734d9969f162fe4fd5f64a78b3bd261adb5`（nestjs-nextjs-ai-toolkit-0.4.0.tgz） |
+| 源码测试 | `npm test` 91/91 通过。 |
 | 发布冒烟 | `npm run test:release -- --tarball <tgz>` 退出 0。空项目安装后，`skills --write` 同时启用 `.agents/skills` 与 `.claude/skills` 各三项，重装后链接仍指向包内技能。夹具项目的 detect、init、doctor、check、verify、baseline 与 CI 工作流各步退出码符合预期。验证中发现冒烟脚本仍按 0.3.0 的三条输出断言，已改为六条（两个宿主各三项），并确认 `.claude` 在启用前不存在。 |
 | Claude Code 版本 | 2.1.337 |
-| 接入实测一：项目技能清单 | 在临时 git 项目中安装 tgz，运行 `governance skills --write`，复制 `templates/CLAUDE.md` 与 `templates/AGENTS.md`。`claude -p "List the names of the project skills available to you, one per line." --output-format json` 退出 0，回答列出 codebase-audit、fullstack-governance、page-design 三项。 |
-| 接入实测二：项目指令 | `claude -p "Quote the heading of the rule-priority section from the project instructions."` 退出 0，引用 `## 规则冲突优先级`，并指出位于 AGENTS.md 第 15 行。CLAUDE.md 只含 `@AGENTS.md` 引用，说明经该引用读到了 AGENTS.md。 |
+| 接入实测一：技能注册表 | 在临时 git 项目中安装 tgz，运行 `governance skills --write`，复制 `templates/CLAUDE.md` 与 `templates/AGENTS.md`；另在 FC-Chatbot 根目录重复。两处均运行 `claude -p "ok" --output-format stream-json --verbose --max-turns 1`（Claude Code 2.1.337），`init` 事件的 `skills` 与 `slash_commands` 两个数组都列出 fullstack-governance、page-design、codebase-audit。 |
+| 接入实测二：项目指令 | `claude -p "Quote the heading of the rule-priority section from the project instructions."` 退出 0，引用 `## 规则冲突优先级`，并指出位于 AGENTS.md 第 15 行。CLAUDE.md 只含 `@AGENTS.md` 引用，据此推断是经该引用读到了 AGENTS.md（模型回答的间接证据，不是加载日志）。 |
 
-实测一依赖模型的自述，未单独核对其来自技能系统提示还是目录列举，回答中同时提到了 `.claude/skills/` 与 `.agents/skills/` 两个目录。
+实测一读取的是 Claude Code 在 `init` 事件中给出的技能注册表，不依赖模型自述。
+
+本记录在打包之后提交，已打包的 tgz 不含本节；本节所述 tgz 的 SHA-256 即上表所列值。
 
 未测项：自然触发率（任务中技能是否被自发调用）、有无工具包的对照实验。
 

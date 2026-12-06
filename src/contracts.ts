@@ -80,7 +80,14 @@ type Operation = {
   responses: Map<string, Media>;
 };
 
-function readOperations(root: string, name: string, limitations: Set<string>): Map<string, Operation> {
+const COMPARED_FIELDS = new Set(["servers", "security"]);
+
+function readOperations(
+  root: string,
+  name: string,
+  limitations: Set<string>,
+  declared: Map<string, string>,
+): Map<string, Operation> {
   const filename = existingFile(root, name);
   try {
     const content = readFileSync(filename, "utf8");
@@ -96,22 +103,31 @@ function readOperations(root: string, name: string, limitations: Set<string>): M
       default:
         throw new Error("Expected a .json, .yaml, or .yml OpenAPI document");
     }
-    return operations(object(parsed, "OpenAPI document"), (at, field) =>
-      limitations.add(`${name}: ${at}.${field} requires separate review`),
-    );
+    return operations(object(parsed, "OpenAPI document"), (at, field, value) => {
+      if (COMPARED_FIELDS.has(field)) {
+        // Empty arrays mean "undeclared"; non-empty values are only flagged when base and current differ.
+        if (Array.isArray(value) && value.length === 0) return;
+        declared.set(`${at}.${field}`, JSON.stringify(value));
+        return;
+      }
+      limitations.add(`${name}: ${at}.${field} requires separate review`);
+    });
   } catch (error) {
     throw new Error(`${name}: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 
-function operations(doc: Dict, limit: (at: string, field: string) => void): Map<string, Operation> {
+function operations(
+  doc: Dict,
+  limit: (at: string, field: string, value?: unknown) => void,
+): Map<string, Operation> {
   if (typeof doc.openapi !== "string" || !/^3\.[01]\.\d+$/.test(doc.openapi)) {
     throw new Error("Expected an OpenAPI 3.0.x or 3.1.x document");
   }
 
   const is30 = doc.openapi.startsWith("3.0.");
   function noteFields(value: Dict, at: string, fields: string[]) {
-    for (const field of fields) if (Object.hasOwn(value, field)) limit(at, field);
+    for (const field of fields) if (Object.hasOwn(value, field)) limit(at, field, value[field]);
   }
   noteFields(doc, "document", ["security", "servers", "webhooks", "jsonSchemaDialect"]);
   const info = object(doc.info, "info");
@@ -534,11 +550,17 @@ export function analyzeContracts(project: string, config: Contracts): Analysis {
       result.findings.push({ rule: "API-11", file: config.schema!, subject, message });
     };
     const limitations = new Set<string>();
+    const baseDeclared = new Map<string, string>();
+    const currentDeclared = new Map<string, string>();
     compareOperations(
-      readOperations(root, config.baseSchema, limitations),
-      readOperations(root, config.schema, limitations),
+      readOperations(root, config.baseSchema, limitations, baseDeclared),
+      readOperations(root, config.schema, limitations, currentDeclared),
       report,
     );
+    for (const key of new Set([...baseDeclared.keys(), ...currentDeclared.keys()])) {
+      if (baseDeclared.get(key) !== currentDeclared.get(key))
+        limitations.add(`${config.schema}: ${key} requires separate review`);
+    }
     result.limitations = [...limitations].sort();
   }
   if ("generatedFiles" in config || "generator" in config)
