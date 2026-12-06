@@ -12,4 +12,4 @@
 
 **证据随结论传递。** 给出项目版本、初始条件、命令与退出状态，或路径与符号、关键结果和覆盖缺口。静态阅读、浏览器实测、HTTP 实测各自支持不同的结论。上游技能、浏览器、Git 历史或现成 CLI 不可用时，仍可检查已有资料，并在相应结论处写明限制。
 
-**范围与发布。** 三个内置技能共享 Toolkit 的发布与项目启用方式。Superpowers、官方框架技能和 Next 随包文档沿用项目已有版本；本 Toolkit 的运行包仅包含自有入口及适配资料。来源与设计决策见 [Page Design 映射](PAGE-DESIGN.md) 和 [Codebase Audit 映射](CODEBASE-AUDIT.md)。[确认范围的会话](https://chatgpt.com/share/6b15ae20-c76c-83ec-b1d9-c195338df07f) · [Codex 技能格式](https://developers.openai.com/codex/skills/) · [Agent Skills 规范](https://agentskills.io/specification) · [Superpowers](https://github.com/obra/superpowers)
+**范围与发布。** 三个内置技能共享 Toolkit 的发布与项目启用方式，同时支持 Claude Code 与 Codex：`governance skills --write` 默认同时链接到 `.agents/skills/` 和 `.claude/skills/`，Codex 用 `$名称` 调用，Claude Code 用 `/名称` 或由模型自动触发。Superpowers、官方框架技能和 Next 随包文档沿用项目已有版本；本 Toolkit 的运行包仅包含自有入口及适配资料。来源与设计决策见 [Page Design 映射](PAGE-DESIGN.md) 和 [Codebase Audit 映射](CODEBASE-AUDIT.md)。[确认范围的会话](https://chatgpt.com/share/6b15ae20-c76c-83ec-b1d9-c195338df07f) · [Codex 技能格式](https://developers.openai.com/codex/skills/) · [Agent Skills 规范](https://agentskills.io/specification) · [Superpowers](https://github.com/obra/superpowers)

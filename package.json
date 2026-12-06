@@ -1,6 +1,6 @@
 {
   "name": "nestjs-nextjs-ai-toolkit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Bundled page design, codebase audit and fullstack governance for NestJS, Next.js, React and shadcn/ui",
   "type": "module",
   "engines": {

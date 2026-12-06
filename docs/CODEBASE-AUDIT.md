@@ -4,7 +4,7 @@ Toolkit 内置的 [Codebase Audit](../skills/codebase-audit/SKILL.md) 面向主�
 
 ## 来源快照
 
-审阅对象是指定本地仓库 `/Users/ryan/Projects/laravel-superpowers` 的 `.ai/skills/quality-check/`。审阅时 HEAD 为 `4c2429590456d01799210ed9be8bddeaf27e5b4e`，该子树的 Git 对象为 `723eb945d2f8186b99e9200a5a377f4026ff1522`，工作树中的源技能与该快照一致。`.agents/skills/quality-check` 和 `.claude/skills/quality-check` 均为指向同一目录的链接。三个脚本和方法已针对目标环境重写。本 Toolkit 从内置目录加载，运行期间无需原仓库。[上游固定版本](https://github.com/Ryanc342/laravel-superpowers/tree/4c2429590456d01799210ed9be8bddeaf27e5b4e/.ai/skills/quality-check)
+审阅对象是上游仓库 laravel-superpowers 的 `.ai/skills/quality-check/`，固定版本见文末链接。审阅时 HEAD 为 `4c2429590456d01799210ed9be8bddeaf27e5b4e`，该子树的 Git 对象为 `723eb945d2f8186b99e9200a5a377f4026ff1522`，工作树中的源技能与该快照一致。`.agents/skills/quality-check` 和 `.claude/skills/quality-check` 均为指向同一目录的链接。三个脚本和方法已针对目标环境重写。本 Toolkit 从内置目录加载，运行期间无需原仓库。[上游固定版本](https://github.com/Ryanc342/laravel-superpowers/tree/4c2429590456d01799210ed9be8bddeaf27e5b4e/.ai/skills/quality-check)
 
 | 原始材料 | 对应内置能力及取舍 |
 | --- | --- |

@@ -4,11 +4,11 @@
 
 | 命令 | 行为 |
 | --- | --- |
-| `skills [--write]` | 预览三个随包提供的 Codex 技能。加 --write 在项目 .agents/skills 下创建相对链接。现有同名文件或目录冲突会列明位置并退出 2。 |
+| `skills [--agent agents｜claude｜all] [--write]` | 预览三个随包提供的技能。加 --write 创建相对链接：agents 对应 .agents/skills（Codex），claude 对应 .claude/skills（Claude Code），默认 all 两处都建。任一目录有同名文件或目录冲突，会列明位置、两处都不写入并退出 2。 |
 | `detect` | 输出项目事实、证据路径及可选检查。版本来自清单声明。多个冲突来源会标为 AMBIGUOUS，缺乏依据时为 UNKNOWN。 |
 | `init --dry-run` | 预览 governance.config.yaml。单独运行 init 也只预览。 |
 | `init --write` | 排他创建配置。已有配置会报错退出。 |
-| `doctor` | 检查配置、命令、工作目录以及声明的输入路径。 |
+| `doctor` | 检查配置、命令、工作目录以及声明的输入路径。存在 governance.dependencies.yaml 时，还检查每个 required 为 true 的技能是否同时位于 .agents/skills 与 .claude/skills：缺失为 UNVERIFIED（退出 3），条件值为 N/A，清单格式错误为 ERROR（退出 2），没有清单则跳过。init 预览在清单不存在时附带清单模板。 |
 | `check` | 执行配置的架构、契约检查及 quick 项目命令。 |
 | `impact [--base REF]` | 使用 Git 比较新旧图，列出改动文件及其传递消费者。 |
 | `verify [--base REF] [--save]` | 执行全部已配置的自动检查。save 另将报告写到 .governance/reports/last.json。 |

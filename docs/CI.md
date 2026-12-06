@@ -7,7 +7,7 @@
 将交付的 npm 压缩包放入项目的 `vendor/` 目录，然后在项目根目录执行以下命令。工作流直接调用本地安装的程序。CI 只需从项目检出压缩包，其他 npm 依赖仍按项目的锁文件安装。
 
 ```bash
-npm install --save-dev ./vendor/nestjs-nextjs-ai-toolkit-0.3.0.tgz
+npm install --save-dev ./vendor/nestjs-nextjs-ai-toolkit-0.4.0.tgz
 mkdir -p .github/workflows
 cp -i node_modules/nestjs-nextjs-ai-toolkit/templates/governance-ci.yml .github/workflows/governance-ci.yml
 ./node_modules/.bin/governance init --dry-run
