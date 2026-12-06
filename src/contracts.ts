@@ -105,8 +105,10 @@ function readOperations(
     }
     return operations(object(parsed, "OpenAPI document"), (at, field, value) => {
       if (COMPARED_FIELDS.has(field)) {
-        // Empty arrays mean "undeclared"; non-empty values are only flagged when base and current differ.
-        if (Array.isArray(value) && value.length === 0) return;
+        // Empty `servers` (any level) and empty document-level `security` mean "undeclared".
+        // An empty operation-level `security` makes the operation public, so it is compared.
+        const undeclaredWhenEmpty = field === "servers" || at === "document";
+        if (undeclaredWhenEmpty && Array.isArray(value) && value.length === 0) return;
         declared.set(`${at}.${field}`, JSON.stringify(value));
         return;
       }

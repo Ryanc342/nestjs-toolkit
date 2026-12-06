@@ -343,3 +343,17 @@ test("servers and security: empty or identical are not flagged, changes are", (t
   const added = compare(root, withTop({}), withTop({ security: [{ bearer: [] }] }));
   assert.match(added.limitations[0], /document\.security requires separate review/);
 });
+
+test("operation-level security: [] is compared; removed servers are flagged", (t) => {
+  const root = fixture(t);
+  const base = { ...orders(string, string), security: [{ bearer: [] }] };
+  const current = structuredClone(base);
+  current.paths["/orders"].post.security = [];
+  const opened = compare(root, base, current);
+  assert.equal(opened.limitations.length, 1);
+  assert.match(opened.limitations[0], /POST \/orders\.security requires separate review/);
+  const withServers = { ...orders(string, string), servers: [{ url: "https://a.example" }] };
+  const removed = compare(root, withServers, orders(string, string));
+  assert.equal(removed.limitations.length, 1);
+  assert.match(removed.limitations[0], /document\.servers requires separate review/);
+});

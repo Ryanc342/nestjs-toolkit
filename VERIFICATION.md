@@ -6,8 +6,8 @@
 
 | 项目 | 结果 |
 | --- | --- |
-| 安装包 SHA-256 | `2f0b57685748e8d39bedbc483bd0facbf5623538eaeeb0f8777a36864e830732`（nestjs-nextjs-ai-toolkit-0.4.0.tgz） |
-| 源码测试 | `npm test` 91/91 通过。 |
+| 安装包 SHA-256 | `587d6adbba64ec6a039af09b3b7feb9c0710386156461176419a61efedfe7335`（nestjs-nextjs-ai-toolkit-0.4.0.tgz） |
+| 源码测试 | `npm test` 92/92 通过。 |
 | 发布冒烟 | `npm run test:release -- --tarball <tgz>` 退出 0。空项目安装后，`skills --write` 同时启用 `.agents/skills` 与 `.claude/skills` 各三项，重装后链接仍指向包内技能。夹具项目的 detect、init、doctor、check、verify、baseline 与 CI 工作流各步退出码符合预期。验证中发现冒烟脚本仍按 0.3.0 的三条输出断言，已改为六条（两个宿主各三项），并确认 `.claude` 在启用前不存在。 |
 | Claude Code 版本 | 2.1.337 |
 | 接入实测一：技能注册表 | 在临时 git 项目中安装 tgz，运行 `governance skills --write`，复制 `templates/CLAUDE.md` 与 `templates/AGENTS.md`；另在 FC-Chatbot 根目录重复。两处均运行 `claude -p "ok" --output-format stream-json --verbose --max-turns 1`（Claude Code 2.1.337），`init` 事件的 `skills` 与 `slash_commands` 两个数组都列出 fullstack-governance、page-design、codebase-audit。 |
