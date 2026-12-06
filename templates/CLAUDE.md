@@ -35,6 +35,8 @@
 | 设计或审查页面 | `page-design` | `/page-design` 或自动触发 |
 | 明确要求的代码质量审计 | `codebase-audit` | `/codebase-audit` 或自动触发 |
 
+外部技能（NestJS、shadcn、Prisma、better-auth 官方技能）装在 `.claude/skills/`，清单见 `governance.dependencies.yaml`。它们与上表冲突或与本项目技术栈冲突时，按下方优先级以项目决定为准，例如不要按框架技能的建议换用 `@nestjs/authentication`、TypeORM 或 Drizzle。
+
 ## 规则冲突优先级
 
 按以下顺序处理冲突，靠前的优先：

@@ -4,8 +4,10 @@ workflow: # recorded only, not checked
 skills:
   - name: nestjs
     source: "npm:@nestjs/skills" # npm:<pkg> or github:<owner>/<repo>/<path>
-    version: "<pin>" # npm version or Git commit SHA
+    version: "0.1.4" # npm version or Git commit SHA
     required: true # true | false | ui-task | audit-task | relevant-task
+    # 只装 nestjs、nestjs-feature、nestjs-testing、nestjs-production。
+    # 不装 nestjs-auth（指向 @nestjs/authentication，本项目用 better-auth）和 nestjs-data（只覆盖 Drizzle/TypeORM，本项目用 Prisma）。
   - name: shadcn
     source: "github:shadcn-ui/ui/skills/shadcn"
     version: "<pin>"
@@ -18,7 +20,7 @@ skills:
     source: "github:vercel-labs/agent-skills/skills/composition-patterns"
     version: "<pin>"
     required: relevant-task
-  # 以下 Prisma 与 better-auth 官方技能的版本为 2026-12-07 查到的提交；更新时重新固定。
+  # 以下 Prisma 与 better-auth 官方技能的版本为 2026-12-07 查到的提交；项目中实际安装的内容以 skills-lock.json 的哈希为准。
   - name: prisma-cli
     source: "github:prisma/skills/prisma-cli"
     version: "8bc720f16102b3acce16e789c027f19b26492e87"

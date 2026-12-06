@@ -15,7 +15,16 @@ cp apps/web/.env.example apps/web/.env.local
 # 把 apps/api/.env 里的 BETTER_AUTH_SECRET 换成 `openssl rand -base64 32` 的输出
 ```
 
-然后安装 Toolkit 并启用技能（见 Toolkit README），再：
+然后安装 Toolkit 并启用它的三个技能（见 Toolkit README），再安装外部技能：
+
+```bash
+pnpm skills:install      # Prisma、better-auth、shadcn、NestJS 官方技能，全部写入 .claude/skills/
+git add .claude/skills skills-lock.json   # 提交后，团队成员拉代码即可使用，无需再装
+```
+
+`skills:install` 用 `--copy -a claude-code` 安装，不会生成 `.agents/` 等其他代理的目录。不要用 `npx skills install` 从 skills-lock.json 恢复：它会额外写出 `.agents/skills/`。更新外部技能时重跑 `pnpm skills:install` 并检查 diff。NestJS 的 `nestjs-auth` 与 `nestjs-data` 故意不装，它们推荐的认证与 ORM 与本项目选型冲突。
+
+最后启动：
 
 ```bash
 pnpm infra:up        # MySQL 与 Redis；端口被占用时先 export MYSQL_PORT=… REDIS_PORT=… 并同步 apps/api/.env
