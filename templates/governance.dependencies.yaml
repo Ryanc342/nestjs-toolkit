@@ -7,14 +7,14 @@ skills:
     version: "<pin>" # npm version or Git commit SHA
     required: true # true | false | ui-task | audit-task | relevant-task
   - name: shadcn
-    source: "github:<owner>/<repo>/<path>"
+    source: "github:shadcn-ui/ui/skills/shadcn"
     version: "<pin>"
-    required: ui-task
+    required: true
   - name: vercel-react-best-practices
-    source: "github:<owner>/<repo>/<path>"
+    source: "github:vercel-labs/agent-skills/skills/react-best-practices"
     version: "<pin>"
-    required: ui-task
+    required: relevant-task
   - name: vercel-composition-patterns
-    source: "github:<owner>/<repo>/<path>"
+    source: "github:vercel-labs/agent-skills/skills/composition-patterns"
     version: "<pin>"
-    required: ui-task
+    required: relevant-task
