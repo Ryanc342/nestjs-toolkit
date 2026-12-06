@@ -6,7 +6,7 @@
 
 | 项目 | 结果 |
 | --- | --- |
-| 安装包 SHA-256 | `39131bc60f7afde30660d961599ab734d9969f162fe4fd5f64a78b3bd261adb5`（nestjs-nextjs-ai-toolkit-0.4.0.tgz） |
+| 安装包 SHA-256 | `2f0b57685748e8d39bedbc483bd0facbf5623538eaeeb0f8777a36864e830732`（nestjs-nextjs-ai-toolkit-0.4.0.tgz） |
 | 源码测试 | `npm test` 91/91 通过。 |
 | 发布冒烟 | `npm run test:release -- --tarball <tgz>` 退出 0。空项目安装后，`skills --write` 同时启用 `.agents/skills` 与 `.claude/skills` 各三项，重装后链接仍指向包内技能。夹具项目的 detect、init、doctor、check、verify、baseline 与 CI 工作流各步退出码符合预期。验证中发现冒烟脚本仍按 0.3.0 的三条输出断言，已改为六条（两个宿主各三项），并确认 `.claude` 在启用前不存在。 |
 | Claude Code 版本 | 2.1.337 |
