@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 import {
   cpSync,
   existsSync,
+  lstatSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -41,7 +42,7 @@ test("bundled skills preview, install and reactivation use the same three packag
   assert.equal(existsSync(join(root, ".agents")), false);
   assert.deepEqual(
     preview.report.skills.map((s) => s.name),
-    names,
+    [...names, ...names],
   );
   assert.equal(run("--write").code, 0);
   for (const name of names) {
@@ -107,4 +108,68 @@ test("activation survives a workspace package store upgrade and removal of the p
   rmSync(oldStore, { recursive: true });
   assert.equal(run().status, 0, "managed project links must follow the stable package entry");
   for (const name of names) assert.equal(readFileSync(join(dir, name, "SKILL.md"), "utf8"), "new");
+});
+
+const claudeNames = (root) => names.map((name) => join(root, ".claude", "skills", name));
+
+test("default write activates both .agents and .claude skill links", (t) => {
+  const { root, dir, run } = fixture(t);
+  const { code, report } = run("--write");
+  assert.equal(code, 0, JSON.stringify(report));
+  assert.equal(report.skills.length, 6);
+  assert.ok(report.skills.every((s) => s.state === "active"));
+  for (const name of names) {
+    const source = realpathSync(fileURLToPath(new URL("../skills/" + name + "/", import.meta.url)));
+    for (const link of [join(dir, name), join(root, ".claude", "skills", name)]) {
+      assert.ok(!readlinkSync(link).startsWith("/"));
+      assert.equal(realpathSync(link), source);
+    }
+  }
+});
+
+test("--agent claude writes only .claude/skills", (t) => {
+  const { root, run } = fixture(t);
+  const { code, report } = run("--agent", "claude", "--write");
+  assert.equal(code, 0, JSON.stringify(report));
+  assert.equal(existsSync(join(root, ".agents", "skills")), false);
+  assert.equal(report.skills.length, 3);
+  assert.ok(report.skills.every((s) => s.path.startsWith(".claude/skills/")));
+  for (const link of claudeNames(root)) assert.ok(existsSync(join(link, "SKILL.md")));
+});
+
+test("conflict in .claude blocks writes in both directories", (t) => {
+  const { root, run } = fixture(t);
+  const local = join(root, ".claude", "skills", "page-design");
+  mkdirSync(local, { recursive: true });
+  writeFileSync(join(local, "SKILL.md"), "project edits");
+  const { code, report } = run("--write");
+  assert.equal(code, 2);
+  assert.equal(existsSync(join(root, ".agents", "skills")), false);
+  assert.equal(readFileSync(join(local, "SKILL.md"), "utf8"), "project edits");
+  const item = report.skills.find((s) => s.state === "conflict");
+  assert.equal(item.path, ".claude/skills/page-design");
+});
+
+test("0.3.0 project with only .agents links gains .claude links", (t) => {
+  const { root, dir, run } = fixture(t);
+  assert.equal(run("--agent", "agents", "--write").code, 0);
+  const before = names.map((name) => lstatSync(join(dir, name)).ino);
+  assert.equal(existsSync(join(root, ".claude")), false);
+  const { code, report } = run("--write");
+  assert.equal(code, 0, JSON.stringify(report));
+  assert.deepEqual(
+    names.map((name) => lstatSync(join(dir, name)).ino),
+    before,
+  );
+  for (const link of claudeNames(root)) assert.ok(lstatSync(link).isSymbolicLink());
+  assert.ok(report.skills.every((s) => s.state === "active"));
+});
+
+test("unknown --agent value is a usage error", (t) => {
+  const { root } = fixture(t);
+  const result = spawnSync(process.execPath, [cli, "skills", "--root", root, "--agent", "cursor"], {
+    encoding: "utf8",
+  });
+  assert.equal(result.status, 2);
+  assert.equal(existsSync(join(root, ".agents")), false);
 });

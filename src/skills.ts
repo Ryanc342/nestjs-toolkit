@@ -32,25 +32,31 @@ function packageSkills(root: string): string {
   }
 }
 
-export function bundledSkills(root: string, write: boolean) {
+export type SkillAgent = "agents" | "claude" | "all";
+const directories = { agents: ".agents/skills", claude: ".claude/skills" } as const;
+
+export function bundledSkills(root: string, write: boolean, agent: SkillAgent = "all") {
+  if (!["agents", "claude", "all"].includes(agent)) throw new Error("Expected --agent agents, claude or all");
   // Package managers can move versioned store directories when updating the stable package link.
   const installed = packageSkills(root);
-  const dir = inside(root, ".agents/skills");
-  const items = names.map((name) => {
-    const source = realpathSync(path.join(bundled, name));
-    if (!lstatSync(path.join(source, "SKILL.md")).isFile()) throw new Error("Missing bundled entry: " + name);
-    const target = path.join(dir, name);
-    return { name, source, target, state: inspect(target, source) };
+  const relative = agent === "all" ? [directories.agents, directories.claude] : [directories[agent]];
+  const items = relative.flatMap((rel) => {
+    const dir = inside(root, rel);
+    return names.map((name) => {
+      const source = realpathSync(path.join(bundled, name));
+      if (!lstatSync(path.join(source, "SKILL.md")).isFile()) throw new Error("Missing bundled entry: " + name);
+      const target = path.join(dir, name);
+      return { name, dir, rel, source, target, state: inspect(target, source) };
+    });
   });
   const conflict = items.some((item) => item.state === "conflict");
   if (write && !conflict) {
-    mkdirSync(dir, { recursive: true });
-    const physicalDir = realpathSync(dir);
     const created: { target: string; link: string; ino: number }[] = [];
     try {
       for (const item of items) {
         if (item.state === "active") continue;
-        const link = path.relative(physicalDir, path.join(installed, item.name));
+        mkdirSync(item.dir, { recursive: true });
+        const link = path.relative(realpathSync(item.dir), path.join(installed, item.name));
         try {
           symlinkSync(link, item.target, "dir");
           created.push({ target: item.target, link, ino: lstatSync(item.target).ino });
@@ -80,6 +86,6 @@ export function bundledSkills(root: string, write: boolean) {
       : write
         ? "Bundled skills active in this project"
         : "Bundled project skills preview",
-    skills: items.map(({ name, state }) => ({ name, state, path: ".agents/skills/" + name })),
+    skills: items.map(({ name, state, rel }) => ({ name, state, path: rel + "/" + name })),
   };
 }

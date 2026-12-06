@@ -7,12 +7,13 @@ import { analyzeArchitecture, impacted } from "./architecture.js";
 import { baseImpact } from "./base-impact.js";
 import { CONFIG, REPORT, inside, parseConfig, readConfig, writeAtomic } from "./policy.js";
 import { doctor, freshReport, manageBaseline, runChecks, VERSION } from "./verify.js";
-import { bundledSkills } from "./skills.js";
+import { bundledSkills, type SkillAgent } from "./skills.js";
 import { changeSet } from "./workspace.js";
 
 const help = `governance ${VERSION} — NestJS + Next.js project checks
 
-  skills [--write]            Preview or activate all three bundled Codex skills
+  skills [--agent agents|claude|all] [--write]
+                              Preview or activate the three bundled skills for Codex and Claude Code
   detect                      Inspect project facts, evidence and available checks
   init [--dry-run | --write]   Preview a project config, or explicitly create it
   doctor                      Validate configuration, commands and their working directories
@@ -106,6 +107,7 @@ async function main() {
       save: { type: "boolean" },
       fresh: { type: "boolean" },
       write: { type: "boolean" },
+      agent: { type: "string" },
       "dry-run": { type: "boolean" },
     },
   });
@@ -119,7 +121,7 @@ async function main() {
   }
   const [cmd, action] = positionals;
   const specific: Record<string, string[]> = {
-    skills: ["write"],
+    skills: ["write", "agent"],
     detect: [],
     init: ["dry-run", "write"],
     doctor: [],
@@ -132,6 +134,8 @@ async function main() {
   for (const key of Object.keys(v))
     if (!["root", "json", "format", "help", "version", ...specific[cmd]].includes(key))
       throw new Error("--" + key + " does not apply to " + cmd);
+  if (v.agent !== undefined && !["agents", "claude", "all"].includes(v.agent))
+    throw new Error("Expected --agent agents, claude or all");
   if (v.format !== undefined && !["json", "text"].includes(v.format))
     throw new Error("Expected --format json or text");
   if (v.format === "text" && v.json) throw new Error("Conflicting output formats");
@@ -145,7 +149,7 @@ async function main() {
   const root = realpathSync(v.root ?? process.cwd());
   let result;
   if (cmd === "skills") {
-    result = bundledSkills(root, !!v.write);
+    result = bundledSkills(root, !!v.write, (v.agent ?? "all") as SkillAgent);
   } else if (cmd === "detect") {
     result = { command: cmd, status: "PASS", exitCode: 0, ...detect(root) };
   } else if (cmd === "init") {
