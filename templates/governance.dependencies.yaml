@@ -1,0 +1,20 @@
+version: 1
+workflow: # recorded only, not checked
+  - { name: superpowers, source: "claude-plugins-official/superpowers", version: "7.0.2" }
+skills:
+  - name: nestjs
+    source: "npm:@nestjs/skills" # npm:<pkg> or github:<owner>/<repo>/<path>
+    version: "<pin>" # npm version or Git commit SHA
+    required: true # true | false | ui-task | audit-task | relevant-task
+  - name: shadcn
+    source: "github:<owner>/<repo>/<path>"
+    version: "<pin>"
+    required: ui-task
+  - name: vercel-react-best-practices
+    source: "github:<owner>/<repo>/<path>"
+    version: "<pin>"
+    required: ui-task
+  - name: vercel-composition-patterns
+    source: "github:<owner>/<repo>/<path>"
+    version: "<pin>"
+    required: ui-task

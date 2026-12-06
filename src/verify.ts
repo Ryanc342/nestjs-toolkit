@@ -26,10 +26,11 @@ import {
 } from "./policy.js";
 import { changeSet, fingerprint, policyChanges } from "./workspace.js";
 import type { Check, Config, Finding } from "./types.js";
+import { dependencyResults } from "./dependencies.js";
 
 export const VERSION = "0.3.0";
 type Status = "PASS" | "FAIL" | "ERROR" | "UNVERIFIED" | "N/A";
-type Result = {
+export type Result = {
   id: string;
   status: Status;
   detail?: string;
@@ -363,6 +364,7 @@ export function doctor(root: string, cfg: Config) {
       status: "UNVERIFIED",
       detail: "No project commands declared.",
     });
+  results.push(...dependencyResults(root));
   readBaseline(root);
   return { command: "doctor", ...summary(results), results };
 }

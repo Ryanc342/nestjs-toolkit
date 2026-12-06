@@ -7,6 +7,7 @@ import { analyzeArchitecture, impacted } from "./architecture.js";
 import { baseImpact } from "./base-impact.js";
 import { CONFIG, REPORT, inside, parseConfig, readConfig, writeAtomic } from "./policy.js";
 import { doctor, freshReport, manageBaseline, runChecks, VERSION } from "./verify.js";
+import { DEPENDENCIES, dependenciesTemplate } from "./dependencies.js";
 import { bundledSkills, type SkillAgent } from "./skills.js";
 import { changeSet } from "./workspace.js";
 
@@ -166,6 +167,9 @@ async function main() {
       exists: existsSync(inside(root, CONFIG)),
       config,
       yaml,
+      ...(existsSync(inside(root, DEPENDENCIES))
+        ? {}
+        : { dependenciesTemplate: dependenciesTemplate() }),
     };
   } else if (cmd === "verify" && v.fresh) {
     result = freshReport(root, v.base);
