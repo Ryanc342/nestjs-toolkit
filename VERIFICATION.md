@@ -1,5 +1,22 @@
 # Toolkit 验证记录
 
+## 0.4.0 双宿主技能与项目指令模板
+
+2026-12-07，macOS arm64。验收对象为本地打包的 tgz，未发布到公共 npm。
+
+| 项目 | 结果 |
+| --- | --- |
+| 安装包 SHA-256 | `e9b256a21933e56df71c215b8014e27436a1b0c01b9443ca44ce079933b5dd19`（nestjs-nextjs-ai-toolkit-0.4.0.tgz） |
+| 源码测试 | `npm test` 89/89 通过。 |
+| 发布冒烟 | `npm run test:release -- --tarball <tgz>` 退出 0。空项目安装后，`skills --write` 同时启用 `.agents/skills` 与 `.claude/skills` 各三项，重装后链接仍指向包内技能。夹具项目的 detect、init、doctor、check、verify、baseline 与 CI 工作流各步退出码符合预期。验证中发现冒烟脚本仍按 0.3.0 的三条输出断言，已改为六条（两个宿主各三项），并确认 `.claude` 在启用前不存在。 |
+| Claude Code 版本 | 2.1.337 |
+| 接入实测一：项目技能清单 | 在临时 git 项目中安装 tgz，运行 `governance skills --write`，复制 `templates/CLAUDE.md` 与 `templates/AGENTS.md`。`claude -p "List the names of the project skills available to you, one per line." --output-format json` 退出 0，回答列出 codebase-audit、fullstack-governance、page-design 三项。 |
+| 接入实测二：项目指令 | `claude -p "Quote the heading of the rule-priority section from the project instructions."` 退出 0，引用 `## 规则冲突优先级`，并指出位于 AGENTS.md 第 15 行。CLAUDE.md 只含 `@AGENTS.md` 引用，说明经该引用读到了 AGENTS.md。 |
+
+实测一依赖模型的自述，未单独核对其来自技能系统提示还是目录列举，回答中同时提到了 `.claude/skills/` 与 `.agents/skills/` 两个目录。
+
+未测项：自然触发率（任务中技能是否被自发调用）、有无工具包的对照实验。
+
 ## 0.3.0 三技能整合
 
 本版发布结果随源码保存在 `release-evidence/REPORT.md`。该记录按已打包 tgz 的 SHA-256 对应具体交付文件，包含真实 Codex 会话、独立运行的 HTTP/浏览器检查与平台测试。历史版本的结果单列在下方。
