@@ -1,25 +1,26 @@
 # 项目指令
 
-<!-- 复制到项目根目录后，补全标注「项目填写」的部分，删除不适用的行。 -->
+<!-- 用于不从 templates/scaffold 起步的已有项目：复制到项目根目录，补全「项目填写」与「待定」项。 -->
 
 ## 技术栈
 
-先确认下表，再开始写业务代码。已定的写明版本；待定的保留「待定」，遇到相关任务时先向用户确认，不要自行引入。
+以下选择已确定。替换或新增基础设施前先向用户确认，不要自行引入同职责的库。
 
 | 方面 | 选择 | 说明 |
 | --- | --- | --- |
-| 仓库结构 | （项目填写，如 pnpm workspace + Turborepo：`apps/api`、`apps/web`、`packages/*`） | 包管理器只用一种，锁文件入库 |
-| 后端 | NestJS（项目填写版本） | |
-| 前端 | Next.js App Router + React + shadcn/ui（项目填写版本） | |
-| 数据库 | MySQL 8.x（项目填写小版本） | 字符集 `utf8mb4`，时区统一 UTC 存储 |
-| ORM 与迁移 | 待定（Prisma / TypeORM / Drizzle） | 只用一种；迁移文件入库，禁止在生产用 schema 自动同步 |
-| 缓存 / 队列 | 待定（如 Redis + BullMQ） | |
-| 认证与授权 | 待定 | 最终授权判定在 NestJS 服务端 |
-| API 契约 | 待定（如 `@nestjs/swagger` 生成 OpenAPI，前端用生成类型） | |
-| 配置与密钥 | 待定（如 `@nestjs/config` + 启动时校验） | `.env` 不入库，提供 `.env.example` |
-| 日志与可观测 | 待定 | |
-| 测试 | 待定（单元、集成用真实 MySQL、E2E） | |
-| 本地环境 | 待定（如 `docker compose` 起 MySQL） | |
+| 仓库结构 | pnpm workspace + Turborepo：`apps/api`、`apps/web` | 只用 pnpm，`pnpm-lock.yaml` 入库 |
+| 后端 | NestJS 12（ESM、Vitest、oxlint） | 见 `apps/api/CLAUDE.md` |
+| 前端 | Next.js 16 App Router + React 19 + shadcn/ui（base-nova 预设）+ Tailwind CSS 4 | 见 `apps/web/AGENTS.md`（由 Next 维护） |
+| 数据库 | MySQL 8.4 | `utf8mb4`，以 UTC 存储时间，金额用 `Decimal` |
+| ORM 与迁移 | Prisma 7（`@prisma/adapter-mariadb`） | 迁移文件入库；生产只用 `prisma migrate deploy` |
+| 缓存 / 限流 | Redis 8（ioredis） | 全应用共用 `REDIS` 连接；新增队列时用 `@nestjs/bullmq` 并复用 `REDIS_URL` |
+| 认证 | better-auth（邮箱密码），挂在 NestJS `/api/auth` | 会话以 MySQL 为准、Redis 缓存；最终授权在 NestJS 服务端判定 |
+| 前后端通信 | Next rewrites 把 `/api/*` 转发到 NestJS | 浏览器只访问 Web 源，Cookie 同源；Web 不得导入 `apps/api` 源码 |
+| 配置与密钥 | `@nestjs/config` + zod 启动校验 | `.env` 不入库，变量同步到 `.env.example` 与 CI |
+| API 契约 | 待定（建议 `@nestjs/swagger` 生成 OpenAPI，Web 用生成类型） | 引入前先确认 |
+| 日志与可观测 | 待定 | 引入前先确认 |
+| 测试 | Vitest 单元测试；e2e 用真实 MySQL 与 Redis | |
+| 本地环境 / CI | `docker compose`；GitHub Actions 带 MySQL、Redis 服务 | |
 
 ## 开发流程
 

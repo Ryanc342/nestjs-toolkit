@@ -9,7 +9,8 @@
 | `src/*.ts` | CLI 源码（TypeScript，NodeNext ESM），编译到 `dist/`（不入库） |
 | `skills/<name>/` | 随包分发的三个技能：`fullstack-governance`、`page-design`、`codebase-audit`。`governance skills --write` 把它们链接到目标项目的 `.claude/skills/` |
 | `policies/catalog.json` | 48 条治理规则（ARC/BUS/API/INT 各 12 条），与 `skills/fullstack-governance/references/*.md` 必须一一对应 |
-| `templates/` | 复制到目标项目的 `CLAUDE.md`、`governance.dependencies.yaml`、CI 工作流 |
+| `templates/` | 复制到目标项目的 `CLAUDE.md`、`governance.dependencies.yaml`、governance CI 工作流 |
+| `templates/scaffold/` | 新项目脚手架（NestJS + Prisma + MySQL + Redis + better-auth / Next.js + shadcn）。`gitignore` 必须保持这个名字（npm 打包会丢掉 `.gitignore`），不要提交 `node_modules`、`.env`、`src/generated` |
 | `tests/*.test.mjs` | `node --test` 测试，跑的是编译后的 `dist/cli.js` |
 | `scripts/release-smoke.mjs` | 对打好的 tgz 做安装冒烟 |
 | `evals/` | 夹具项目与集成评测；`release-evidence/`、`evals/results/` 是历史证据，不要改 |
@@ -22,6 +23,8 @@
 - 测试：`npm test`（先构建再跑全部测试）
 - 打包：`npm pack`
 - 发布冒烟：`npm run test:release -- --tarball /绝对路径/nestjs-nextjs-ai-toolkit-<版本>.tgz`
+
+改脚手架时不要在 `templates/scaffold/` 里直接安装依赖：复制到草稿目录，按其 README 起服务，跑 `pnpm install --frozen-lockfile`、`pnpm db:deploy`、`pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm test:e2e`、`pnpm build` 全部通过后再拷回（含更新后的 `pnpm-lock.yaml`）。`tests/scaffold.test.mjs` 校验 CI、环境变量、governance 配置与模板指令保持一致。
 
 改了 `src/` 之后必须跑 `npm test`；改了打包内容（`skills/`、`templates/`、`package.json` 的 `files`）还要打包并跑发布冒烟。
 

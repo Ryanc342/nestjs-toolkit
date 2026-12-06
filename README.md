@@ -21,9 +21,13 @@ npm install --save-dev ./vendor/nestjs-nextjs-ai-toolkit-0.4.0.tgz
 
 如已有同名技能目录，命令会列出冲突路径并在写入前停止。先比较、保留本地定制，将要替换的旧目录妥善迁移后可重试。若项目另有名称不同但功能相似的通用技能，可在任务中显式指定上表入口。仓库若保留自行维护的技能副本，可直接查阅安装包里的相应目录。[技能职责与协作](docs/SKILLS.md)
 
+## 新项目脚手架
+
+`templates/scaffold/` 是已跑通的 pnpm + Turborepo 单仓：NestJS 12 + Prisma 7 + MySQL 8.4 + Redis + better-auth（`apps/api`），Next.js 16 + shadcn/ui（`apps/web`），含 docker compose、带 MySQL/Redis 服务的 CI、Claude Code 项目指令和 governance 配置。新项目从这里起步，步骤见 [脚手架 README](templates/scaffold/README.md)。
+
 ## 项目指令与依赖清单
 
-`templates/CLAUDE.md` 是项目入口指令模板，含技术栈决定表、分支约定、技能入口、规则冲突优先级、子代理约束和验证命令。复制到项目根目录后补全技术栈与验证命令。
+`templates/CLAUDE.md` 是给不从脚手架起步的已有项目用的入口指令模板（脚手架自带一份同内容并补全了命令的 `CLAUDE.md`），含技术栈决定表、分支约定、技能入口、规则冲突优先级、子代理约束和验证命令。复制到项目根目录后补全技术栈与验证命令。
 
 可选的 `governance.dependencies.yaml`（模板见 `templates/governance.dependencies.yaml`）记录已整合并验证过的外部技能。`governance doctor` 会检查每个 `required: true` 的技能是否存在于 `.claude/skills/<name>/SKILL.md`，缺失时为 UNVERIFIED。没有该文件则跳过。
 

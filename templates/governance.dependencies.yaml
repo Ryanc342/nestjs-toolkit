@@ -18,3 +18,20 @@ skills:
     source: "github:vercel-labs/agent-skills/skills/composition-patterns"
     version: "<pin>"
     required: relevant-task
+  # 以下 Prisma 与 better-auth 官方技能的版本为 2026-12-07 查到的提交；更新时重新固定。
+  - name: prisma-cli
+    source: "github:prisma/skills/prisma-cli"
+    version: "8bc720f16102b3acce16e789c027f19b26492e87"
+    required: true
+  - name: prisma-client-api
+    source: "github:prisma/skills/prisma-client-api"
+    version: "8bc720f16102b3acce16e789c027f19b26492e87"
+    required: true
+  - name: better-auth-best-practices
+    source: "github:better-auth/skills/better-auth/best-practices"
+    version: "20c9e88a5c007461a703f1c213572b073196113e"
+    required: true
+  - name: better-auth-security-best-practices
+    source: "github:better-auth/skills/security"
+    version: "20c9e88a5c007461a703f1c213572b073196113e"
+    required: relevant-task
